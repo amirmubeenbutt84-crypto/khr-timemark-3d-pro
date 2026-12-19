@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#030712">
+<title>KHR TIMEMARK 3D PRO V2.8 — English / اردو</title>
+<style>
+:root{--bg:#030712;--panel:rgba(11,21,38,.82);--border:rgba(56,189,248,.28);--text:#f0f9ff;--muted:#8ea5c4;--green:#10b981;--blue:#38bdf8;--warn:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif;overflow-x:hidden}
+.bg-3d{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 20% 10%,rgba(56,189,248,.16),transparent 40%),radial-gradient(circle at 80% 80%,rgba(16,185,129,.14),transparent 42%),#030712}
+.bg-grid-plane{position:absolute;left:-50%;right:-50%;bottom:-35%;height:85%;background-image:linear-gradient(to right,rgba(56,189,248,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.12) 1px,transparent 1px);background-size:46px 46px;transform:perspective(520px) rotateX(68deg);animation:gridScroll 16s linear infinite}
+@keyframes gridScroll{to{background-position:0 46px}}
+.app-shell{max-width:520px;margin:auto;min-height:100dvh;position:relative;z-index:1;border-inline:1px solid rgba(148,184,224,.14);backdrop-filter:blur(2px)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(6,13,25,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;text-shadow:0 0 14px rgba(56,189,248,.45)}
+.brand-orb{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--blue) 45%,#0284c7);box-shadow:0 0 14px var(--blue)}
+.brand-badge{background:linear-gradient(135deg,var(--green),var(--blue));color:#031018;font-size:10px;padding:2px 7px;border-radius:999px}
+.top-actions{display:flex;gap:6px}.icon-btn,.cam-chip{background:rgba(15,29,52,.88);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:11px;cursor:pointer}
+.view{display:none;padding-bottom:84px}.view.active{display:block;animation:fadeSlide .25s ease}@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-pad{padding:14px}
+.tilt-card,.kpi-card{background:linear-gradient(145deg,rgba(16,31,56,.9),rgba(8,16,31,.95));border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:13px;box-shadow:0 18px 36px #0008,inset 0 1px #ffffff1c;position:relative;overflow:hidden}
+.tilt-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#38bdf81c,transparent 40%,#10b98112)}
+.card-title{font-size:13px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.hero-3d{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;min-height:134px}
+.globe-scene{width:116px;height:116px;perspective:600px;display:flex;align-items:center;justify-content:center;margin:auto;position:relative}
+.globe-3d{width:82px;height:82px;border-radius:50%;position:relative;transform-style:preserve-3d;animation:spinGlobe 12s linear infinite;background:radial-gradient(circle at 30% 30%,#38bdf859,#030a18eb);box-shadow:0 0 28px #38bdf873,inset 0 0 22px #10b98159;border:1px solid #38bdf8a6}
+.globe-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #38bdf88c}.r1{transform:rotateY(30deg)}.r2{transform:rotateY(90deg);border-color:#10b9818c}.r3{transform:rotateX(70deg);border-color:#818cf88c}
+.sat-orbit{position:absolute;width:108px;height:108px;border:1px dashed #7dd3fc73;border-radius:50%;transform:rotateX(68deg);animation:orbitSpin 6s linear infinite}.sat-dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;position:absolute;top:-4px;left:50%}
+@keyframes spinGlobe{to{transform:rotateY(360deg) rotateX(12deg)}}@keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.hero-metrics{display:flex;flex-direction:column;gap:5px}.hero-time{font-size:20px;font-weight:800;text-shadow:0 0 16px #38bdf88c}.hero-sub{font-size:11px;color:#cbd5e1;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;background:#10b98129;color:#6ee7b7;border:1px solid #10b98159}.pill.warn{background:#f59e0b29;color:#fcd34d;border-color:#f59e0b59}.pill.bad{background:#ef444429;color:#fca5a5;border-color:#ef444459}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}.kpi-card{margin:0;border-radius:16px;padding:12px}.kpi-label{font-size:11px;color:var(--muted)}.kpi-val{font-size:20px;font-weight:800}.blue{color:#7dd3fc}.green{color:#6ee7b7}.warn{color:#fcd34d}
+.iso-chart{display:flex;align-items:flex-end;justify-content:space-around;height:126px;padding:12px 6px 6px;gap:10px}.iso-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}.iso-bar{width:30px;min-height:10px;border-radius:8px 8px 4px 4px;background:linear-gradient(#38bdf8,#0284c7 65%,#0369a1);box-shadow:6px -4px #7dd3fc47,0 10px 20px #0284c773;transition:height .4s}.iso-bar.g{background:linear-gradient(#34d399,#059669 65%,#047857)}.iso-bar.p{background:linear-gradient(#a78bfa,#6366f1 65%,#4338ca)}.iso-bar.a{background:linear-gradient(#fbbf24,#d97706 65%,#b45309)}.iso-lbl{font-size:10px;color:var(--muted)}.iso-num{font-size:11px;font-weight:bold}
+.radar-row{display:flex;align-items:center;gap:14px}.radar-box{width:78px;height:78px;border-radius:50%;position:relative;background:radial-gradient(circle,#10b98138,#040c18eb 70%);border:1.5px solid #10b9818c;overflow:hidden;flex-shrink:0}.radar-sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,#10b9818c,transparent 65deg);animation:radarTurn 2.8s linear infinite}@keyframes radarTurn{to{transform:rotate(360deg)}}
+.btn{background:rgba(16,33,60,.9);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}.btn.primary{background:linear-gradient(135deg,var(--green),#059669);color:#03130d;border:0}.btn.info{background:linear-gradient(135deg,var(--blue),#0284c7);color:#04111c;border:0}.btn.danger{background:#ef444429;color:#fca5a5;border-color:#ef444459}.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.camera-stage{position:relative;width:100%;aspect-ratio:3/4;background:#02060d;overflow:hidden;border-bottom:1px solid var(--border)}
+#videoFeed,#previewCanvas{width:100%;height:100%;object-fit:cover;display:block}
+#videoFeed{transform-origin:center center}
+.grid-overlay{position:absolute;inset:0;pointer-events:none;display:none;background-image:linear-gradient(to right,#ffffff2e 1px,transparent 1px),linear-gradient(to bottom,#ffffff2e 1px,transparent 1px);background-size:33.33% 33.33%}.grid-overlay.show{display:block}
+.cam-top-controls{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:6}.cam-chip{background:#060c16c7;backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:7px 11px}
+.zoom-box{position:absolute;left:10px;bottom:165px;display:flex;flex-direction:column;gap:6px;z-index:6}.zoom-btn{width:36px;height:36px;border-radius:50%;background:#060c16c7;color:#fff;border:1px solid var(--border);font-size:11px;font-weight:700}.zoom-btn.active{background:var(--blue);color:#03101a}
+.live-stamp-card{position:absolute;left:10px;right:10px;bottom:10px;background:#060e1bd9;backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:10px 12px;z-index:6;font-size:11px;line-height:1.6;box-shadow:0 12px 30px #0009}
+.stamp-verified{display:flex;align-items:center;color:#34d399;font-weight:700;font-size:11px;margin-bottom:3px}
+.mode-tabs{display:flex;gap:6px;padding:10px 12px 6px;overflow-x:auto;scrollbar-width:none}.mode-tab{background:#0f1d34cc;color:var(--muted);border:1px solid rgba(148,184,224,.14);border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap}.mode-tab.active{background:linear-gradient(135deg,var(--blue),var(--green));color:#04111c;font-weight:800;border:0}
+.shutter-row{display:flex;align-items:center;justify-content:space-around;padding:10px 16px 14px}.thumb-preview{width:48px;height:48px;border-radius:12px;background:#0f1d34;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);cursor:pointer}.thumb-preview img{width:100%;height:100%;object-fit:cover}.shutter-btn{width:72px;height:72px;border-radius:50%;background:#fff;border:5px solid #38bdf8a6;cursor:pointer;box-shadow:0 0 28px #38bdf873}
+.field-group{margin-bottom:10px}label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}input,select,textarea{width:100%;background:#081222e6;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:10px;font-size:13px;font-family:inherit}
+.record-card{background:linear-gradient(155deg,#101f38dc,#070e1bef);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 12px 26px #0007}.record-img{width:100%;max-height:280px;object-fit:contain;background:#02060d;display:block}.record-body{padding:11px 12px;font-size:12px;line-height:1.7}.tag{font-size:10px;padding:2px 8px;border-radius:999px;background:#38bdf829;color:#7dd3fc}
+.bottom-nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:504px;background:#081120e8;backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);z-index:40;box-shadow:0 16px 34px #000a}.nav-btn{background:none;border:0;color:var(--muted);padding:10px 4px;font-size:11px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.nav-btn.active{color:var(--blue);font-weight:800;transform:translateY(-2px)}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#0c1e38f5;color:#fff;border:1px solid var(--blue);padding:9px 16px;border-radius:999px;font-size:12px;z-index:100;display:none;max-width:92%;text-align:center}.toast.show{display:block}
+.small-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+@media(max-width:380px){.brand{font-size:12px}.icon-btn{padding:6px 7px;font-size:10px}.hero-3d{grid-template-columns:100px 1fr}.globe-scene{transform:scale(.88)}}
+html[lang="en"] body{font-family:system-ui,"Segoe UI",Arial,sans-serif}html[lang="en"]{direction:ltr}html[lang="en"] .app-shell{text-align:left}html[lang="en"] .hero-metrics,html[lang="en"] .radar-row{text-align:left}
+</style>
+</head>
+<body>
+<div class="bg-3d"><div class="bg-grid-plane"></div></div>
+<div class="app-shell">
+<header class="top-bar">
+  <div class="brand"><span class="brand-orb"></span><span>KHR TIMEMARK</span><span class="brand-badge">3D PRO</span></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnLanguage" type="button">English</button>
+    <button class="icon-btn" id="btnRefreshGps">📍 GPS</button>
+    <button class="icon-btn" id="btnSwitchCam">🔄 کیمرہ</button>
+  </div>
+</header>
+<div class="toast" id="toastBox"></div>
+
+<section class="view active" id="view-dashboard">
+<div class="section-pad">
+  <div class="tilt-card" data-tilt><div class="hero-3d">
+    <div class="globe-scene"><div class="sat-orbit"><div class="sat-dot"></div></div><div class="globe-3d"><div class="globe-ring r1"></div><div class="globe-ring r2"></div><div class="globe-ring r3"></div></div></div>
+    <div class="hero-metrics"><span class="pill" id="dashGpsPill"><span class="dot"></span> GPS لاک تلاش جاری</span><div class="hero-time" id="dashClock">--:--:--</div><div class="hero-sub" id="dashDate">تاریخ لوڈ ہو رہی ہے...</div><div class="hero-sub" id="dashCoords" style="color:#7dd3fc">Lat: -- | Lng: --</div></div>
+  </div></div>
+  <div class="kpi-grid">
+    <div class="kpi-card" data-tilt><div class="kpi-label">کل محفوظ تصاویر</div><div class="kpi-val blue" id="kpiTotal">0</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">آج کی سرگرمیاں</div><div class="kpi-val green" id="kpiToday">0</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">GPS درستی</div><div class="kpi-val" id="kpiAcc">±--m</div></div>
+    <div class="kpi-card" data-tilt><div class="kpi-label">مقام کے انتباہات</div><div class="kpi-val warn" id="kpiAlerts">0</div></div>
+  </div>
+  <div class="tilt-card" data-tilt><div class="card-title"><span>3D موڈ ایکٹیویٹی گراف</span><span class="tag">LIVE</span></div>
+    <div class="iso-chart">
+      <div class="iso-col"><span class="iso-num" id="cntAtt">0</span><div class="iso-bar g" id="barAtt" style="height:14px"></div><span class="iso-lbl">حاضری</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntVisit">0</span><div class="iso-bar" id="barVisit" style="height:14px"></div><span class="iso-lbl">فیلڈ وزٹ</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntDel">0</span><div class="iso-bar p" id="barDel" style="height:14px"></div><span class="iso-lbl">ڈیلیوری</span></div>
+      <div class="iso-col"><span class="iso-num" id="cntIns">0</span><div class="iso-bar a" id="barIns" style="height:14px"></div><span class="iso-lbl">معائنہ</span></div>
+    </div>
+  </div>
+  <div class="tilt-card" data-tilt><div class="radar-row"><div class="radar-box"><div class="radar-sweep"></div></div><div style="flex:1;font-size:12px;line-height:1.7"><div style="font-weight:800;color:#6ee7b7">GPS مقام چیک فعال</div><div id="dashAddress" style="color:#cbd5e1">مقام: لاہور، پاکستان</div><div id="dashCompany" style="color:#fde68a">کمپنی: KHR Chemicals (Pvt) Ltd</div></div></div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn info" style="flex:1" id="btnGoCamera">📷 کیمرہ کھولیں</button><button class="btn primary" style="flex:1" id="btnQuickExport">📊 CSV رپورٹ</button></div>
+  </div>
+</div>
+</section>
+
+<section class="view" id="view-camera">
+<div class="camera-stage">
+  <video id="videoFeed" autoplay playsinline muted></video><canvas id="previewCanvas" style="display:none"></canvas>
+  <div class="grid-overlay" id="gridOverlay"></div>
+  <div class="cam-top-controls"><button class="cam-chip" id="btnToggleGrid">⊞ گرڈ</button><button class="cam-chip" id="btnUploadFallback">🖼️ گیلری / فائل</button><input type="file" id="fileInputFallback" accept="image/*" style="display:none"></div>
+  <div class="cam-top-controls" style="top:52px"><button class="cam-chip" id="btnTorch">🔦 فلیش بند</button><button class="cam-chip" id="btnCameraMode">📷 بیک کیمرہ</button></div>
+  <div class="zoom-box"><button class="zoom-btn active" data-zoom="1">1x</button><button class="zoom-btn" data-zoom="1.5">1.5x</button><button class="zoom-btn" data-zoom="2">2x</button></div>
+  <div class="live-stamp-card" id="liveStampCard">
+    <div class="stamp-verified"><span>✔ KHR TIMEMARK — CAPTURE RECORD</span><span id="liveCodeBadge" style="margin-right:auto;color:#7dd3fc">#KHR-0000</span></div>
+    <div><strong id="liveDateTime">تاریخ اور وقت...</strong></div><div id="liveAddress" style="color:#cbd5e1">پتہ لوڈ ہو رہا ہے...</div><div id="liveCoords" style="color:#93c5fd;font-size:10px">Lat: --, Lng: --</div><div id="liveMetaLine" style="color:#fde68a;font-size:10px">موڈ: حاضری</div>
+  </div>
+</div>
+<div class="mode-tabs" id="modeTabs"><button class="mode-tab active" data-mode="Work Attendance">حاضری</button><button class="mode-tab" data-mode="Field Visit">فیلڈ وزٹ</button><button class="mode-tab" data-mode="Delivery Proof">ڈیلیوری ثبوت</button><button class="mode-tab" data-mode="Inspection">معائنہ</button></div>
+<div class="shutter-row"><div class="thumb-preview" id="lastThumbBox">کوئی فوٹو</div><button class="shutter-btn" id="btnCapture" title="تصویر لیں"></button><button class="btn" id="btnOpenSettings">⚙️ تفصیل</button></div>
+<div class="section-pad"><div class="small-note">نوٹ: ریکارڈز IndexedDB میں محفوظ ہوتے ہیں اور فلیش صرف بیک کیمرے پر دستیاب ہوگی۔</div></div>
+</section>
+
+<section class="view" id="view-history"><div class="section-pad">
+  <div class="tilt-card"><div class="card-title"><span>محفوظ شدہ ریکارڈز</span><button class="btn danger" id="btnClearAll" style="padding:5px 10px">🗑️ سب مٹائیں</button></div><div class="btn-row"><button class="btn info" id="btnExportCsv">📊 CSV رپورٹ</button><button class="btn" id="btnExportJson">📦 JSON بیک اپ</button><button class="btn" id="btnImportJson">📥 JSON بحال</button><input type="file" id="jsonInput" accept="application/json" hidden></div></div>
+  <div id="recordsContainer"></div>
+</div></section>
+
+<section class="view" id="view-setup"><div class="section-pad"><div class="tilt-card">
+  <div class="card-title">اسٹاف اور اسٹیمپ کی ترتیبات</div>
+  <div class="field-group"><label>کمپنی کا نام</label><input id="cfgCompany" value="KHR Chemicals (Pvt) Ltd"></div>
+  <div class="field-group"><label>اسٹاف / نمائندہ کا نام</label><input id="cfgStaff" placeholder="مثال: عامر مبین"></div>
+  <div class="field-group"><label>اسٹاف کوڈ / ID</label><input id="cfgStaffId" placeholder="مثال: KHR-101"></div>
+  <div class="field-group"><label>روٹ / علاقہ</label><input id="cfgRoute" placeholder="مثال: لاہور، داروغہ والا"></div>
+  <div class="field-group"><label>فوری نوٹ (تصویر پر چھپے گا)</label><input id="cfgNote" placeholder="دکان وزٹ / ڈیلیوری تفصیل"></div>
+  <div class="btn-row"><button class="btn primary" id="btnSaveConfig">💾 محفوظ کریں</button></div>
+  <div class="tilt-card" id="cloudSyncCard">
+  <div class="card-title">☁️ کلاؤڈ کنکشن اور ڈیوائس منظوری <span class="tag">V2.8</span></div>
+  <div class="field-group"><label>Firebase Web API Key</label><input id="firebaseApiKey" type="password" autocomplete="off" placeholder="Firebase API Key یہاں پیسٹ کریں"></div>
+  <div class="field-group"><label>Google Apps Script Web App URL</label><input id="driveEndpoint" value="https://script.google.com/macros/s/AKfycbwOoIGZzqS7npGSDkHFSBwGzWnvCLEDDLCAKcXNON2PMP2pED38NEYt1Fpk23fE23UH_g/exec" readonly></div>
+  <div class="btn-row"><button class="btn primary" id="btnCloudSave">💾 کلاؤڈ سیٹنگ محفوظ کریں</button><button class="btn info" id="btnDeviceConnect">📱 ڈیوائس رجسٹر کریں</button></div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn info" id="btnCheckApproval">🔄 منظوری چیک کریں / Pending Sync</button></div>
+  <div class="small-note" id="cloudStatus">کنکشن ابھی شروع نہیں ہوا۔ API Key درج کرکے کلاؤڈ سیٹنگ محفوظ کریں۔</div>
+  <div style="height:1px;background:var(--border);margin:14px 0"></div>
+  <div class="card-title">🔐 ایڈمن لاگ اِن</div>
+  <div class="field-group"><label>ایڈمن Gmail</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایڈمن ای میل"></div>
+  <div class="field-group"><label>ایڈمن پاس ورڈ</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="پاس ورڈ (صرف اپنے فون پر درج کریں)"></div>
+  <div class="btn-row"><button class="btn primary" id="btnAdminLogin">ایڈمن لاگ اِن</button><button class="btn danger" id="btnCloudLogout">لاگ آؤٹ</button></div>
+  <div class="small-note" id="adminStatus">ایڈمن کنکشن نہیں ہے۔</div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn info" id="btnLoadDevices">👥 ڈیوائسز دیکھیں</button><button class="btn info" id="btnLoadDrive">🖼️ Drive تصاویر دیکھیں</button></div>
+  <div id="adminResults" class="small-note">ایڈمن لاگ اِن کے بعد ڈیوائسز یا تصاویر لوڈ کریں۔</div>
+  </div>
+</div></div></section>
+
+<nav class="bottom-nav"><button class="nav-btn active" data-view="view-dashboard"><span>🌐</span><span>3D ڈیش بورڈ</span></button><button class="nav-btn" data-view="view-camera"><span>📷</span><span>کیمرہ</span></button><button class="nav-btn" data-view="view-history"><span>🗂️</span><span>ریکارڈز</span></button><button class="nav-btn" data-view="view-setup"><span>⚙️</span><span>ترتیبات</span></button></nav>
+</div>
+
+<script>
+/* KHR TIMEMARK bilingual UI: English / Urdu. Language choice is saved on this device. */
+(()=>{
+ const pairs=[
+ ["🔄 کیمرہ","🔄 Camera"],["GPS لاک تلاش جاری","Searching for GPS lock"],["تاریخ لوڈ ہو رہی ہے...","Loading date..."],
+ ["کل محفوظ تصاویر","Total Saved Photos"],["آج کی سرگرمیاں","Today's Activities"],["GPS درستی","GPS Accuracy"],["مقام کے انتباہات","Location Alerts"],
+ ["حاضری","Attendance"],["فیلڈ وزٹ","Field Visit"],["ڈیلیوری","Delivery"],["معائنہ","Inspection"],
+ ["3D موڈ ایکٹیویٹی گراف","3D Activity Graph"],["GPS مقام چیک فعال","GPS Location Check Active"],["مقام: لاہور، پاکستان","Location: Lahore, Pakistan"],["کمپنی: KHR Chemicals (Pvt) Ltd","Company: KHR Chemicals (Pvt) Ltd"],
+ ["📷 کیمرہ کھولیں","📷 Open Camera"],["📊 CSV رپورٹ","📊 CSV Report"],["⊞ گرڈ","⊞ Grid"],["🖼️ گیلری / فائل","🖼️ Gallery / File"],["🔦 فلیش بند","🔦 Flash Off"],["📷 بیک کیمرہ","📷 Back Camera"],
+ ["تاریخ اور وقت...","Date and time..."],["پتہ لوڈ ہو رہا ہے...","Loading address..."],["موڈ: حاضری","Mode: Attendance"],["کوئی فوٹو","No Photo"],["⚙️ تفصیل","⚙️ Details"],
+ ["نوٹ: ریکارڈز IndexedDB میں محفوظ ہوتے ہیں اور فلیش صرف بیک کیمرے پر دستیاب ہوگی۔","Note: Records are saved in IndexedDB. Flash is available only on the rear camera."],
+ ["محفوظ شدہ ریکارڈز","Saved Records"],["🗑️ سب مٹائیں","🗑️ Delete All"],["📦 JSON بیک اپ","📦 JSON Backup"],["📥 JSON بحال","📥 Restore JSON"],
+ ["اسٹاف اور اسٹیمپ کی ترتیبات","Staff & Stamp Settings"],["کمپنی کا نام","Company Name"],["اسٹاف / نمائندہ کا نام","Staff / Representative Name"],["اسٹاف کوڈ / ID","Staff Code / ID"],["روٹ / علاقہ","Route / Area"],["فوری نوٹ (تصویر پر چھپے گا)","Quick Note (Printed on Photo)"],
+ ["مثال: عامر مبین","Example: Amir Mubeen"],["مثال: KHR-101","Example: KHR-101"],["مثال: لاہور، داروغہ والا","Example: Lahore, Daroghawala"],["دکان وزٹ / ڈیلیوری تفصیل","Shop visit / Delivery details"],["💾 محفوظ کریں","💾 Save"],
+ ["☁️ کلاؤڈ کنکشن اور ڈیوائس منظوری","☁️ Cloud Connection & Device Approval"],["Firebase API Key یہاں پیسٹ کریں","Paste Firebase API Key here"],["💾 کلاؤڈ سیٹنگ محفوظ کریں","💾 Save Cloud Settings"],["📱 ڈیوائس رجسٹر کریں","📱 Register Device"],
+ ["🔄 منظوری چیک کریں / Pending Sync","🔄 Check Approval / Pending Sync"],["کنکشن ابھی شروع نہیں ہوا۔ API Key درج کرکے کلاؤڈ سیٹنگ محفوظ کریں۔","Connection has not started. Enter the API Key and save cloud settings."],
+ ["🔐 ایڈمن لاگ اِن","🔐 Admin Login"],["ایڈمن Gmail","Admin Gmail"],["ایڈمن ای میل","Admin Email"],["ایڈمن پاس ورڈ","Admin Password"],["پاس ورڈ (صرف اپنے فون پر درج کریں)","Password (enter only on your own phone)"],
+ ["ایڈمن لاگ اِن","Admin Login"],["لاگ آؤٹ","Log Out"],["ایڈمن کنکشن نہیں ہے۔","Admin is not connected."],["👥 ڈیوائسز دیکھیں","👥 View Devices"],["🖼️ Drive تصاویر دیکھیں","🖼️ View Drive Photos"],["ایڈمن لاگ اِن کے بعد ڈیوائسز یا تصاویر لوڈ کریں۔","Log in as Admin to load devices or photos."],
+ ["🌐 3D ڈیش بورڈ","🌐 3D Dashboard"],["📷 کیمرہ","📷 Camera"],["🗂️ ریکارڈز","🗂️ Records"],["⚙️ ترتیبات","⚙️ Settings"],
+ ["GPS دستیاب نہیں","GPS unavailable"],["GPS مقام حاصل ہو رہا ہے...","Getting GPS location..."],["مقام کی درستگی مشکوک","Location accuracy is suspicious"],["GPS سگنل دستیاب نہیں","GPS signal unavailable"],
+ ["پہلے Firebase API Key محفوظ کریں","Save the Firebase API Key first"],["API Key درج کریں۔","Enter the API Key."],["سیٹنگ محفوظ نہیں ہوسکی","Could not save settings"],["Firebase API Key محفوظ ہوگئی۔ اب ڈیوائس رجسٹر کریں۔","Firebase API Key saved. Now register the device."],
+ ["ایڈمن سیشن محفوظ ہے؛ ضرورت پر دوبارہ لاگ اِن کریں۔","Admin session is saved; log in again if needed."],["اسٹاف ڈیوائس سیشن محفوظ ہے؛ منظوری چیک کریں۔","Staff device session is saved; check approval."],
+ ["انٹرنیٹ واپس آگیا؛ Pending Sync شروع ہے۔","Internet restored; pending sync started."],["انٹرنیٹ بند ہے۔ نئی تصاویر فون میں محفوظ رہیں گی۔","Internet is offline. New photos will remain saved on the phone."],
+ ["تصویر لیں","Capture Photo"],["تصویر فون میں محفوظ ہے۔ Drive Sync کے لیے ڈیوائس کنیکٹ کریں۔","Photo saved on the phone. Connect the device for Drive Sync."],
+ ["CSV رپورٹ تیار ہوگئی","CSV report is ready"],["بیک اپ ریکارڈز بحال ہوگئے","Backup records restored"],["JSON بیک اپ درست نہیں","Invalid JSON backup"],
+ ["Lat: -- | Lng: --","Lat: -- | Lng: --"],["GPS فعال","GPS Active"]
+ ];
+ const urToEn=new Map(pairs), enToUr=new Map(pairs.map(([u,e])=>[e,u]));
+ const attrNames=['placeholder','title','aria-label'];
+ function convertText(t,toEn){let map=toEn?urToEn:enToUr;if(map.has(t))return map.get(t);let out=t;for(const [a,b] of pairs){const from=toEn?a:b,to=toEn?b:a;if(out.includes(from))out=out.split(from).join(to)}return out}
+ function translate(root,toEn){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!n.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName))continue;const v=convertText(n.nodeValue,toEn);if(v!==n.nodeValue)n.nodeValue=v}if(root.querySelectorAll){root.querySelectorAll('*').forEach(el=>attrNames.forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),nv=convertText(v,toEn);if(v!==nv)el.setAttribute(a,nv)}}))}}
+ let lang=localStorage.getItem('khr_timemark_language')||'ur';
+ function apply(){const en=lang==='en';document.documentElement.lang=en?'en':'ur';document.documentElement.dir=en?'ltr':'rtl';translate(document.body,en);const b=document.getElementById('btnLanguage');if(b)b.textContent=en?'اردو':'English';}
+ function initLanguage(){const b=document.getElementById('btnLanguage');if(!b)return;b.addEventListener('click',()=>{lang=lang==='ur'?'en':'ur';try{localStorage.setItem('khr_timemark_language',lang)}catch(e){}apply()});apply();if(!window.__khrLangObserver){const obs=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms){if(m.type==='characterData'){m.target.nodeValue=convertText(m.target.nodeValue,true)}else m.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=convertText(node.nodeValue,true);else if(node.nodeType===Node.ELEMENT_NODE)translate(node,true)})}});obs.observe(document.body,{subtree:true,childList:true,characterData:true});window.__khrLangObserver=obs;}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLanguage,{once:true});else initLanguage();
+})();
+</script>
+
+<script>
+(() => {
+"use strict";
+const CFG_KEY="khr_timemark_cfg_v2", LEGACY_REC_KEY="khr_timemark_recs_v2";
+const DB_NAME="KHR_Timemark_DB", STORE_NAME="records";
+const state={
+  mode:"Work Attendance",facingMode:"environment",zoom:1,showGrid:false,
+  stream:null,torchOn:false,cameraStarting:false,gpsWatch:null,db:null,
+  gps:{lat:null,lng:null,acc:null,address:"لاہور، پاکستان",fakeAlert:false},
+  config:{company:"KHR Chemicals (Pvt) Ltd",staff:"",staffId:"",route:"",note:"",firebaseApiKey:""},
+  auth:null,
+  records:[]
+};
+const $=id=>document.getElementById(id);
+const video=$("videoFeed"),canvas=$("previewCanvas"),toastBox=$("toastBox");
+let toastTimer;
+function toast(message){toastBox.textContent=message;toastBox.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastBox.classList.remove("show"),2800)}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window))return reject(new Error("IndexedDB unavailable"));
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)){
+        db.createObjectStore(STORE_NAME,{keyPath:"id"});
+      }
+    };
+    req.onsuccess=e=>resolve(e.target.result);
+    req.onerror=e=>reject(e.target.error);
+  });
+}
+async function dbGetAll(){
+  if(!state.db)return [];
+  return new Promise(resolve=>{
+    const tx=state.db.transaction(STORE_NAME,"readonly");
+    const req=tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>(b.id||0)-(a.id||0)));
+    req.onerror=()=>resolve([]);
+  });
+}
+async function dbPut(rec){
+  if(!state.db)return;
+  return new Promise((resolve,reject)=>{
+    const tx=state.db.transaction(STORE_NAME,"readwrite");
+    tx.objectStore(STORE_NAME).put(rec);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function dbDelete(id){
+  if(!state.db)return;
+  return new Promise(resolve=>{
+    const tx=state.db.transaction(STORE_NAME,"readwrite");
+    tx.objectStore(STORE_NAME).delete(id);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>resolve();
+  });
+}
+async function dbClear(){
+  if(!state.db)return;
+  return new Promise(resolve=>{
+    const tx=state.db.transaction(STORE_NAME,"readwrite");
+    tx.objectStore(STORE_NAME).clear();
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>resolve();
+  });
+}
+
+async function safeLoad(){
+  try{state.config={...state.config,...JSON.parse(localStorage.getItem(CFG_KEY)||"{}")}}catch(e){}
+  $("cfgCompany").value=state.config.company;$("cfgStaff").value=state.config.staff;$("cfgStaffId").value=state.config.staffId;$("cfgRoute").value=state.config.route;$("cfgNote").value=state.config.note;
+  $("firebaseApiKey").value=state.config.firebaseApiKey||"";
+  try{
+    state.db=await openDB();
+    state.records=await dbGetAll();
+    const legacyRaw=localStorage.getItem(LEGACY_REC_KEY);
+    if(legacyRaw){
+      const old=JSON.parse(legacyRaw);
+      if(Array.isArray(old)&&old.length){
+        for(const r of old){await dbPut(r)}
+        state.records=await dbGetAll();
+      }
+      localStorage.removeItem(LEGACY_REC_KEY);
+    }
+  }catch(e){
+    try{const old=JSON.parse(localStorage.getItem(LEGACY_REC_KEY)||"[]");state.records=Array.isArray(old)?old:[]}catch(err){state.records=[]}
+  }
+  updateDashboard();renderRecords();updateLastThumb();
+}
+function saveConfig(){
+  state.config={...state.config,company:$("cfgCompany").value.trim()||"KHR Chemicals (Pvt) Ltd",staff:$("cfgStaff").value.trim(),staffId:$("cfgStaffId").value.trim(),route:$("cfgRoute").value.trim(),note:$("cfgNote").value.trim(),firebaseApiKey:$("firebaseApiKey").value.trim()};
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(state.config));toast("ترتیبات محفوظ ہو گئیں")}catch(e){toast("ترتیبات محفوظ نہیں ہو سکیں")}
+  updateStamp();updateDashboard();
+}
+async function refreshUI(){
+  updateDashboard();renderRecords();updateLastThumb();
+}
+/* =========================================================
+   KHR TIMEMARK V2.8 — FIREBASE + DRIVE SYNC
+   Staff: Firebase anonymous auth + pending device approval.
+   Admin: Firebase email/password auth.
+========================================================= */
+const AUTH_KEY="khr_timemark_auth_v28";
+const DRIVE_URL="https://script.google.com/macros/s/AKfycbwOoIGZzqS7npGSDkHFSBwGzWnvCLEDDLCAKcXNON2PMP2pED38NEYt1Fpk23fE23UH_g/exec";
+const ADMIN_UID="1NGaYuHxekhLSWw2WyxlxKZ7k752";
+function cloudStatus(msg){$("cloudStatus").textContent=msg}
+function adminStatus(msg){$("adminStatus").textContent=msg}
+function apiKey(){return String(state.config.firebaseApiKey||$("firebaseApiKey").value||"").trim()}
+function authSave(){try{sessionStorage.setItem(AUTH_KEY,JSON.stringify(state.auth));localStorage.removeItem("khr_timemark_auth_v26")}catch(e){}}
+function authLoad(){try{state.auth=JSON.parse(sessionStorage.getItem(AUTH_KEY)||"null")}catch(e){state.auth=null}try{localStorage.removeItem("khr_timemark_auth_v26")}catch(e){}}
+async function firebaseRequest(url,body){
+  const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error?.message||"Firebase request failed");
+  return data;
+}
+async function firebaseSignIn(email,password){
+  const key=apiKey();if(!key)throw new Error("پہلے Firebase API Key محفوظ کریں");
+  const data=await firebaseRequest("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(key),{email,password,returnSecureToken:true});
+  state.auth={uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"admin",email:data.email||email};authSave();return data;
+}
+async function firebaseAnonymous(){
+  const key=apiKey();if(!key)throw new Error("پہلے Firebase API Key محفوظ کریں");
+  const data=await firebaseRequest("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+encodeURIComponent(key),{returnSecureToken:true});
+  state.auth={uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"staff"};authSave();return data;
+}
+async function ensureToken(){
+  if(!state.auth)throw new Error("پہلے ڈیوائس کنیکٹ یا ایڈمن لاگ اِن کریں");
+  if(state.auth.idToken&&state.auth.expiresAt>Date.now()+60000)return state.auth.idToken;
+  if(!state.auth.refreshToken)throw new Error("لاگ اِن کی مدت ختم ہوگئی؛ دوبارہ لاگ اِن کریں");
+  const key=apiKey();
+  const res=await fetch("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(state.auth.refreshToken)});
+  const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"Token refresh failed");
+  state.auth.idToken=data.id_token;state.auth.refreshToken=data.refresh_token;state.auth.expiresAt=Date.now()+Number(data.expires_in||3600)*1000;state.auth.uid=data.user_id||state.auth.uid;authSave();return state.auth.idToken;
+}
+async function firestoreDeviceRegister(){
+  const token=await ensureToken(),uid=state.auth.uid;
+  const docUrl="https://firestore.googleapis.com/v1/projects/khr-timemark-3d-pro/databases/(default)/documents/timemark_devices?documentId="+encodeURIComponent(uid);
+  const fields={uid:{stringValue:uid},status:{stringValue:"pending"},staffName:{stringValue:state.config.staff||"Staff"},staffId:{stringValue:state.config.staffId||""},deviceName:{stringValue:navigator.userAgent.slice(0,120)},createdAt:{stringValue:new Date().toISOString()}};
+  const res=await fetch(docUrl,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({fields})});
+  if(res.status===409){
+    const current=await firestoreDeviceStatus();
+    cloudStatus(current.status==="approved"?"یہ ڈیوائس پہلے سے منظور شدہ ہے۔ Pending Sync شروع کیا جا رہا ہے۔":"ڈیوائس پہلے سے رجسٹرڈ ہے۔ موجودہ حالت: "+current.status);
+    if(current.status==="approved")retryPendingUploads();
+    return current.status;
+  }
+  const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||"Device registration failed");
+  cloudStatus("ڈیوائس رجسٹر ہوگئی۔ ایڈمن کی منظوری درکار ہے۔");return "pending";
+}
+async function firestoreDeviceStatus(){
+  if(!state.auth||state.auth.role!=="staff")throw new Error("اسٹاف ڈیوائس لاگ اِن درکار ہے");
+  const token=await ensureToken(),uid=state.auth.uid;
+  const url="https://firestore.googleapis.com/v1/projects/khr-timemark-3d-pro/databases/(default)/documents/timemark_devices/"+encodeURIComponent(uid);
+  const res=await fetch(url,{headers:{Authorization:"Bearer "+token}});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error?.message||"ڈیوائس کی منظوری نہیں پڑھی جا سکی");
+  return {status:data.fields?.status?.stringValue||"pending",staffName:data.fields?.staffName?.stringValue||"",staffId:data.fields?.staffId?.stringValue||""};
+}
+async function ensureDeviceApproved(){
+  if(state.auth?.role!=="staff")return true;
+  const device=await firestoreDeviceStatus();
+  if(device.status!=="approved"){
+    cloudStatus(device.status==="rejected"?"ایڈمن نے اس ڈیوائس کو مسترد کیا ہے۔":"ڈیوائس ابھی منظور نہیں ہوئی۔ ایڈمن کی منظوری کا انتظار کریں۔");
+    throw new Error(device.status==="rejected"?"Device rejected by admin":"Device approval pending");
+  }
+  cloudStatus("ڈیوائس منظور شدہ ہے۔ تصاویر Sync کی جا رہی ہیں۔");
+  return true;
+}
+async function postDrive(payload){
+  // text/plain avoids a browser CORS preflight for Apps Script.
+  const res=await fetch(DRIVE_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),redirect:"follow"});
+  const data=await res.json().catch(()=>null);
+  if(!res.ok||!data)throw new Error("سرور کا جواب پڑھا نہیں جا سکا؛ ممکن ہے Apps Script redirect/CORS پابندی ہو");
+  if(!data.success)throw new Error(data.message||"Drive request failed");
+  return data;
+}
+const syncingRecordIds=new Set();
+let syncQueueRunning=false;
+async function syncRecordToDrive(rec,approvalChecked=false){
+  if(!rec||!rec.image||rec.driveUploaded||syncingRecordIds.has(String(rec.id)))return;
+  syncingRecordIds.add(String(rec.id));
+  try{
+    if(navigator.onLine===false)throw new Error("انٹرنیٹ دستیاب نہیں؛ تصویر فون میں محفوظ ہے");
+    if(state.auth?.role==="staff"&&!approvalChecked)await ensureDeviceApproved();
+    const token=await ensureToken();
+    const result=await postDrive({action:"upload",idToken:token,imageData:rec.image,record:{id:String(rec.code||rec.id),mode:rec.mode,staffName:rec.staff,staffId:rec.staffId,company:rec.company,gps:rec.address,latitude:rec.lat,longitude:rec.lng,accuracy:rec.accuracy,capturedAt:rec.iso,timestamp:rec.iso}});
+    if(!result.fileId&&!result.driveFileId)throw new Error("سرور نے کامیابی بتائی مگر Drive File ID واپس نہیں دی؛ تصدیق ضروری ہے");
+    rec.driveUploaded=true;rec.driveFileId=result.fileId||result.driveFileId||"";rec.driveUrl=result.driveUrl||"";rec.cloudRecordId=result.recordId||String(rec.code||rec.id);rec.firestoreSaved=!!result.firestoreSaved;rec.syncStatus=result.firestoreSaved?"synced":"drive_only";rec.syncError=result.firestoreSaved?"":(result.firestoreMessage||"Firestore ریکارڈ کی تصدیق نہیں ہوئی");
+    await dbPut(rec);await refreshUI();
+    cloudStatus(result.firestoreSaved?"تصویر Drive اور Firestore دونوں میں محفوظ ہوگئی۔":"تصویر Drive میں محفوظ ہے؛ Firestore ریکارڈ کی تصدیق باقی ہے۔");
+  }catch(err){
+    rec.syncStatus="pending";rec.syncError=err.message;try{await dbPut(rec)}catch(e){};
+    if(err.message!=="Device approval pending"&&err.message!=="Device rejected by admin")cloudStatus("Sync ابھی مکمل نہیں ہوا؛ تصویر فون میں محفوظ ہے۔ "+err.message);
+  }finally{syncingRecordIds.delete(String(rec.id))}
+}
+async function retryPendingUploads(){
+  if(syncQueueRunning||!state.auth)return;
+  if(navigator.onLine===false){cloudStatus("انٹرنیٹ بند ہے۔ تصاویر فون میں محفوظ ہیں؛ آن لائن ہونے پر دوبارہ Sync ہوگا۔");return}
+  syncQueueRunning=true;
+  try{
+    if(state.auth.role==="staff")await ensureDeviceApproved();
+    const pending=state.records.filter(r=>r.image&&!r.driveUploaded);
+    if(!pending.length){cloudStatus("تمام دستیاب تصاویر پہلے ہی Sync ہیں۔");return}
+    cloudStatus("Pending تصاویر Sync ہو رہی ہیں: "+pending.length);
+    for(const rec of pending)await syncRecordToDrive(rec,true);
+  }catch(err){
+    if(err.message!=="Device approval pending"&&err.message!=="Device rejected by admin")cloudStatus("Sync نہیں ہوسکا: "+err.message);
+  }finally{syncQueueRunning=false}
+}
+async function adminAction(action,extra={}){
+  if(!state.auth||state.auth.uid!==ADMIN_UID)throw new Error("ایڈمن لاگ اِن درکار ہے");
+  const token=await ensureToken();return postDrive({action,idToken:token,...extra});
+}
+function renderAdminResults(data,type){
+  const box=$("adminResults");
+  if(type==="devices"){
+    const items=data.devices||[];
+    box.innerHTML=items.length?items.map(d=>`<div class="record-card"><div class="record-body"><strong>${escapeHTML(d.staffName||"نام نامعلوم")}</strong><div>ID: ${escapeHTML(d.staffId||"-")}</div><div>UID: ${escapeHTML(d.uid||"-")}</div><div>حالت: <b>${escapeHTML(d.status||"pending")}</b></div><div class="btn-row"><button class="btn primary" data-approve="${escapeHTML(d.uid)}">Approve</button><button class="btn danger" data-reject="${escapeHTML(d.uid)}">Reject</button></div></div></div>`).join(""):`کوئی ڈیوائس ریکارڈ نہیں ملا۔`;
+    box.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>changeDevice(b.dataset.approve,"approved")));
+    box.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>changeDevice(b.dataset.reject,"rejected")));
+  }else{
+    const items=data.photos||[];
+    box.innerHTML=items.length?items.map(p=>`<div class="record-card"><div class="record-body"><strong>${escapeHTML(p.fileName)}</strong><div>اسٹاف: ${escapeHTML(p.staffName||"-")} | ID: ${escapeHTML(p.staffId||"-")}</div><div>قسم: ${escapeHTML(p.category||p.folder||"-")}</div><div>وقت: ${escapeHTML(p.capturedAt||p.createdAt||"-")}</div><a class="btn info" href="${escapeHTML(p.driveUrl)}" target="_blank" rel="noopener">Google Drive میں کھولیں</a> <button class="btn danger" data-cloud-delete="${escapeHTML(p.fileId)}" data-record-id="${escapeHTML(p.recordId||"")}">Drive سے حذف</button></div></div>`).join(""):`Drive میں کوئی تصویر نہیں ملی۔`;
+    box.querySelectorAll("[data-cloud-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("یہ تصویر Google Drive اور Firestore سے مستقل حذف کر دیں؟"))return;try{const out=await adminAction("delete_drive",{fileId:b.dataset.cloudDelete,recordId:b.dataset.recordId||""});toast(out.message||"Cloud record deleted");const latest=await adminAction("list_drive");renderAdminResults(latest,"photos")}catch(e){toast("Cloud delete ناکام: "+e.message)}}));
+  }
+}
+async function changeDevice(uid,status){
+  try{const data=await adminAction("set_device",{uid,status});toast(data.message||"ڈیوائس کی حالت تبدیل ہوگئی");const list=await adminAction("list_devices");renderAdminResults(list,"devices")}catch(e){toast("ڈیوائس اپڈیٹ نہیں ہوئی: "+e.message)}
+}
+$("btnCloudSave").addEventListener("click",()=>{
+  state.config.firebaseApiKey=$("firebaseApiKey").value.trim();
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(state.config));cloudStatus(state.config.firebaseApiKey?"Firebase API Key محفوظ ہوگئی۔ اب ڈیوائس رجسٹر کریں۔":"API Key درج کریں۔")}catch(e){cloudStatus("سیٹنگ محفوظ نہیں ہوسکی")}
+});
+$("btnDeviceConnect").addEventListener("click",async()=>{
+  try{
+    if(!apiKey())throw new Error("پہلے Firebase API Key محفوظ کریں");
+    if(state.auth?.role!=="staff")await firebaseAnonymous();
+    await firestoreDeviceRegister();adminStatus("موجودہ UID: "+state.auth.uid);
+  }catch(e){cloudStatus("کنکشن ناکام: "+e.message)}
+});
+$("btnCheckApproval").addEventListener("click",async()=>{
+  try{
+    if(!state.auth)throw new Error("پہلے ڈیوائس رجسٹر کریں یا ایڈمن لاگ اِن کریں");
+    if(state.auth.role==="staff"){
+      const d=await firestoreDeviceStatus();
+      cloudStatus("ڈیوائس کی موجودہ حالت: "+d.status);
+      if(d.status==="approved")await retryPendingUploads();
+      else if(d.status==="rejected")throw new Error("ایڈمن نے ڈیوائس مسترد کردی ہے");
+    }else await retryPendingUploads();
+  }catch(e){cloudStatus("منظوری / Sync چیک نہیں ہوسکا: "+e.message)}
+});
+$("btnAdminLogin").addEventListener("click",async()=>{
+  try{
+    const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+    if(!email||!password)throw new Error("ای میل اور پاس ورڈ درج کریں");
+    await firebaseSignIn(email,password);
+    if(state.auth.uid!==ADMIN_UID){state.auth=null;sessionStorage.removeItem(AUTH_KEY);throw new Error("یہ اکاؤنٹ TIMEMARK ایڈمن نہیں ہے")}
+    $("adminPassword").value="";adminStatus("ایڈمن لاگ اِن کامیاب: "+email);cloudStatus("ایڈمن کنکشن فعال ہے۔");
+  }catch(e){adminStatus("لاگ اِن ناکام: "+e.message)}
+});
+$("btnCloudLogout").addEventListener("click",()=>{state.auth=null;sessionStorage.removeItem(AUTH_KEY);adminStatus("لاگ آؤٹ ہوگیا");cloudStatus("کلاؤڈ لاگ اِن ختم ہوگیا")});
+$("btnLoadDevices").addEventListener("click",async()=>{try{const d=await adminAction("list_devices");renderAdminResults(d,"devices")}catch(e){$("adminResults").textContent="ڈیوائسز نہیں کھل سکیں: "+e.message}});
+$("btnLoadDrive").addEventListener("click",async()=>{try{const d=await adminAction("list_drive");renderAdminResults(d,"photos")}catch(e){$("adminResults").textContent="Drive تصاویر نہیں کھل سکیں: "+e.message}});
+
+document.querySelectorAll("[data-tilt]").forEach(card=>{
+  card.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+  card.addEventListener("pointerleave",()=>card.style.transform="");
+});
+function goView(id){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  if(id==="view-camera")startCamera();if(id==="view-history")renderRecords();if(id==="view-dashboard")updateDashboard();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>goView(b.dataset.view)));
+$("btnGoCamera").addEventListener("click",()=>goView("view-camera"));
+$("btnOpenSettings").addEventListener("click",()=>goView("view-setup"));
+$("lastThumbBox").addEventListener("click",()=>goView("view-history"));
+
+function requestGps(){
+  const pill=$("dashGpsPill");
+  if(!navigator.geolocation){pill.className="pill bad";pill.textContent="GPS دستیاب نہیں";return}
+  pill.className="pill warn";pill.textContent="GPS مقام حاصل ہو رہا ہے...";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const c=pos.coords;state.gps.lat=c.latitude;state.gps.lng=c.longitude;state.gps.acc=c.accuracy;
+    state.gps.fakeAlert=(c.latitude===0&&c.longitude===0)||c.accuracy>1000;
+    pill.className=state.gps.fakeAlert?"pill warn":"pill";pill.textContent=state.gps.fakeAlert?"مقام کی درستگی مشکوک":`GPS فعال (±${Math.round(c.accuracy)}m)`;
+    updateStamp();updateDashboard();
+  },err=>{pill.className="pill warn";pill.textContent=err.code===1?"GPS اجازت درکار":"GPS سگنل دستیاب نہیں"},{enableHighAccuracy:true,timeout:15000,maximumAge:5000});
+}
+function startGpsWatch(){
+  if(!navigator.geolocation||state.gpsWatch!==null)return;
+  state.gpsWatch=navigator.geolocation.watchPosition(pos=>{
+    const c=pos.coords;state.gps.lat=c.latitude;state.gps.lng=c.longitude;state.gps.acc=c.accuracy;
+    state.gps.fakeAlert=(c.latitude===0&&c.longitude===0)||c.accuracy>1000;updateStamp();updateDashboard();
+    $("dashGpsPill").className=state.gps.fakeAlert?"pill warn":"pill";
+    $("dashGpsPill").textContent=state.gps.fakeAlert?"مقام کی درستگی مشکوک":`GPS فعال (±${Math.round(c.accuracy)}m)`;
+  },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
+$("btnRefreshGps").addEventListener("click",()=>{requestGps();toast("GPS اپڈیٹ کی درخواست بھیج دی گئی")});
+
+async function stopCamera(){
+  const old=state.stream;state.stream=null;state.torchOn=false;
+  if(old){
+    const track=old.getVideoTracks()[0];
+    if(track&&track.readyState==="live"){try{await track.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
+    old.getTracks().forEach(t=>t.stop());
+  }
+  if(video.srcObject)video.srcObject=null;
+  updateTorchButton();
+}
+async function startCamera(){
+  if(state.cameraStarting)return;
+  if(state.stream&&state.stream.getVideoTracks().some(t=>t.readyState==="live"))return;
+  if(!navigator.mediaDevices?.getUserMedia){toast("کیمرہ کے لیے HTTPS یا محفوظ براؤزر درکار ہے");return}
+  state.cameraStarting=true;
+  try{
+    await stopCamera();
+    let stream;
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:state.facingMode},width:{ideal:1280},height:{ideal:960}},audio:false});
+    }catch(firstError){
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:state.facingMode},width:{ideal:1280},height:{ideal:720}},audio:false});
+    }
+    state.stream=stream;video.srcObject=stream;
+    video.style.transform=state.facingMode==="user"?`scale(${state.zoom}) scaleX(-1)`:`scale(${state.zoom})`;
+    await video.play().catch(()=>{});
+    updateCameraButtons();updateTorchButton();
+    toast(state.facingMode==="user"?"فرنٹ کیمرہ فعال":"بیک کیمرہ فعال");
+  }catch(err){toast("کیمرہ نہیں کھل سکا؛ اجازت، HTTPS اور کیمرہ استعمال چیک کریں")}
+  finally{state.cameraStarting=false}
+}
+async function switchCamera(){
+  const target=state.facingMode==="environment"?"user":"environment";
+  state.facingMode=target;await stopCamera();await startCamera();
+}
+function updateCameraButtons(){
+  $("btnCameraMode").textContent=state.facingMode==="user"?"🤳 فرنٹ کیمرہ":"📷 بیک کیمرہ";
+  $("btnSwitchCam").textContent=state.facingMode==="user"?"🔄 فرنٹ":"🔄 بیک";
+}
+function updateTorchButton(){
+  const btn=$("btnTorch");btn.textContent=state.torchOn?"🔦 فلیش آن":"🔦 فلیش بند";
+  btn.style.borderColor=state.torchOn?"#fbbf24":"";
+  btn.style.color=state.torchOn?"#fcd34d":"#fff";
+  btn.disabled=state.facingMode!=="environment";
+  btn.style.opacity=state.facingMode!=="environment"?".55":"1";
+}
+async function toggleTorch(){
+  if(!state.stream){toast("پہلے کیمرہ کھولیں");return}
+  if(state.facingMode!=="environment"){toast("فلیش کے لیے بیک کیمرہ منتخب کریں");return}
+  const track=state.stream.getVideoTracks()[0],caps=track?.getCapabilities?.();
+  if(!caps?.torch){toast("اس فون/براؤزر میں فلیش کنٹرول دستیاب نہیں");return}
+  try{
+    const next=!state.torchOn;
+    await track.applyConstraints({advanced:[{torch:next}]});
+    state.torchOn=next;updateTorchButton();toast(next?"فلیش لائٹ آن":"فلیش لائٹ بند");
+  }catch(e){state.torchOn=false;updateTorchButton();toast("فلیش آن نہیں ہو سکی؛ ڈیوائس سپورٹ چیک کریں")}
+}
+$("btnSwitchCam").addEventListener("click",switchCamera);
+$("btnCameraMode").addEventListener("click",switchCamera);
+$("btnTorch").addEventListener("click",toggleTorch);
+$("btnToggleGrid").addEventListener("click",()=>{state.showGrid=!state.showGrid;$("gridOverlay").classList.toggle("show",state.showGrid)});
+document.querySelectorAll(".zoom-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".zoom-btn").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+  state.zoom=Number(btn.dataset.zoom)||1;video.style.transform=(state.facingMode==="user"?"scaleX(-1) ":"")+`scale(${state.zoom})`;
+}));
+document.querySelectorAll(".mode-tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".mode-tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");state.mode=tab.dataset.mode;updateStamp();
+}));
+$("btnUploadFallback").addEventListener("click",()=>$("fileInputFallback").click());
+$("fileInputFallback").addEventListener("change",e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith("image/")){toast("صرف تصویر منتخب کریں");return}
+  const reader=new FileReader();
+  reader.onload=ev=>{const img=new Image();img.onload=()=>captureAndStamp(img,"گيلری / فائل");img.onerror=()=>toast("تصویر نہیں کھل سکی");img.src=ev.target.result};
+  reader.readAsDataURL(file);e.target.value="";
+});
+function formatNow(){
+  const d=new Date();return{date:d.toLocaleDateString("en-GB"),time:d.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}),iso:d.toISOString()};
+}
+function genCode(){return "KHR-"+Date.now().toString(36).toUpperCase().slice(-4)+Math.floor(10+Math.random()*89)}
+function updateStamp(){
+  const n=formatNow(),coords=state.gps.lat!==null?`Lat: ${state.gps.lat.toFixed(5)} | Lng: ${state.gps.lng.toFixed(5)}`:"Lat: -- | Lng: --";
+  $("dashClock").textContent=n.time;$("dashDate").textContent=n.date;
+  $("liveDateTime").textContent=`${n.date} — ${n.time}`;
+  $("liveAddress").textContent=`📍 ${state.config.route||state.gps.address}`;
+  $("liveCoords").textContent=coords;$("dashCoords").textContent=coords;
+  $("liveMetaLine").textContent=`موڈ: ${state.mode} | ${state.config.staff||state.config.company}`;
+  $("liveCodeBadge").textContent="#LIVE";
+}
+function updateDashboard(){
+  const today=formatNow().date,total=state.records.length;
+  $("kpiTotal").textContent=total;$("kpiToday").textContent=state.records.filter(r=>r.date===today).length;
+  $("kpiAlerts").textContent=state.records.filter(r=>r.antiFakeAlert).length;
+  $("kpiAcc").textContent=state.gps.acc!=null?`±${Math.round(state.gps.acc)}m`:"±--m";
+  $("dashCompany").textContent=`کمپنی: ${state.config.company}`;
+  $("dashAddress").textContent=`مقام: ${state.config.route||state.gps.address}`;
+  const counts={"Work Attendance":0,"Field Visit":0,"Delivery Proof":0,"Inspection":0};
+  state.records.forEach(r=>{if(counts[r.mode]!==undefined)counts[r.mode]++});
+  const max=Math.max(1,...Object.values(counts)),height=n=>Math.max(14,Math.round(n/max*86))+"px";
+  [["Work Attendance","cntAtt","barAtt"],["Field Visit","cntVisit","barVisit"],["Delivery Proof","cntDel","barDel"],["Inspection","cntIns","barIns"]].forEach(([key,c,b])=>{$(c).textContent=counts[key];$(b).style.height=height(counts[key])});
+}
+function wrapLines(ctx,text,maxWidth){
+  const words=String(text||"").split(/\s+/).filter(Boolean);
+  const lines=[];let line="";
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}
+    else line=test;
+  }
+  if(line)lines.push(line);
+  return lines.length?lines:[""];
+}
+function drawStamp(ctx,w,h,record){
+  const pad=Math.round(w*.025),boxW=w-pad*2,innerX=pad+16,maxTextW=boxW-32;
+  const fs=Math.max(16,Math.round(w/44)),subFs=Math.max(13,Math.round(fs*.8)),lineGap=Math.round(subFs*1.38);
+  ctx.save();
+  const lines=[];
+  ctx.font=`bold ${fs}px sans-serif`;
+  wrapLines(ctx,`${record.company} | ${record.code}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${fs}px sans-serif`,color:"#34d399",h:Math.round(fs*1.35)}));
+  ctx.font=`bold ${Math.round(fs*.88)}px sans-serif`;
+  wrapLines(ctx,`${record.date} • ${record.time} • ${record.mode}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${Math.round(fs*.88)}px sans-serif`,color:"#ffffff",h:Math.round(fs*1.25)}));
+  ctx.font=`${subFs}px sans-serif`;
+  wrapLines(ctx,`Location: ${record.address}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#bae6fd",h:lineGap}));
+  wrapLines(ctx,`GPS: ${record.lat==null?"Not available":record.lat.toFixed(6)+", "+record.lng.toFixed(6)}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#93c5fd",h:lineGap}));
+  if(record.staff!=="-"){
+    wrapLines(ctx,`Staff: ${record.staff}${record.staffId?" | ID: "+record.staffId:""}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#fde68a",h:lineGap}));
+  }
+  if(record.note){
+    wrapLines(ctx,`Note: ${record.note}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#6ee7b7",h:lineGap}));
+  }
+  const boxH=lines.reduce((acc,l)=>acc+l.h,0)+28;
+  const y=Math.max(pad,h-boxH-pad);
+  ctx.fillStyle="rgba(3,10,22,.86)";ctx.fillRect(pad,y,boxW,boxH);
+  ctx.strokeStyle="#38bdf8";ctx.lineWidth=Math.max(2,w/600);ctx.strokeRect(pad,y,boxW,boxH);
+  ctx.textAlign="left";ctx.direction="ltr";
+  let curY=y+18;
+  for(const l of lines){
+    ctx.font=l.font;ctx.fillStyle=l.color;
+    curY+=l.h;
+    ctx.fillText(l.text,innerX,curY-4);
+  }
+  ctx.restore();
+}
+async function captureAndStamp(src,sourceType="LIVE CAMERA"){
+  const sw=src.videoWidth||src.naturalWidth||900,sh=src.videoHeight||src.naturalHeight||1200;
+  if(!sw||!sh){toast("تصویر ابھی تیار نہیں");return}
+  const maxWidth=1280,scale=Math.min(1,maxWidth/sw),tw=Math.round(sw*scale),th=Math.round(sh*scale);
+  canvas.width=tw;canvas.height=th;const ctx=canvas.getContext("2d",{alpha:false});
+  const z=sourceType==="LIVE CAMERA"?state.zoom:1;
+  const cropW=sw/z,cropH=sh/z,cropX=(sw-cropW)/2,cropY=(sh-cropH)/2;
+  if(sourceType==="LIVE CAMERA"&&state.facingMode==="user"){
+    ctx.save();ctx.translate(tw,0);ctx.scale(-1,1);ctx.drawImage(src,cropX,cropY,cropW,cropH,0,0,tw,th);ctx.restore();
+  }else ctx.drawImage(src,cropX,cropY,cropW,cropH,0,0,tw,th);
+  const n=formatNow(),code=genCode(),record={
+    id:Date.now(),code,mode:state.mode,date:n.date,time:n.time,iso:n.iso,
+    address:state.config.route||state.gps.address,lat:state.gps.lat,lng:state.gps.lng,
+    accuracy:state.gps.acc,staff:state.config.staff||"-",staffId:state.config.staffId,
+    company:state.config.company,note:state.config.note||"",antiFakeAlert:state.gps.fakeAlert,
+    sourceType,verification:"Client-side capture record"
+  };
+  drawStamp(ctx,tw,th,record);
+  record.image=canvas.toDataURL("image/jpeg",.75);
+  state.records.unshift(record);
+  try{await dbPut(record)}catch(e){toast("ریکارڈ محفوظ کرنے میں مسئلہ آیا")}
+  await refreshUI();
+  if(state.auth)syncRecordToDrive(record);else cloudStatus("تصویر فون میں محفوظ ہے۔ Drive Sync کے لیے ڈیوائس کنیکٹ کریں۔");
+  $("liveCodeBadge").textContent="#"+code;
+  toast(`${sourceType==="LIVE CAMERA"?"کیمرہ تصویر":"گیلری تصویر"} محفوظ ہوگئی: ${code}`);
+}
+$("btnCapture").addEventListener("click",()=>{
+  if(state.stream&&video.readyState>=2&&video.videoWidth)captureAndStamp(video,"LIVE CAMERA");
+  else toast("پہلے کیمرہ شروع کریں یا گیلری سے تصویر منتخب کریں");
+});
+function updateLastThumb(){
+  const rec=state.records[0],box=$("lastThumbBox");
+  box.innerHTML=rec?.image?`<img src="${rec.image}" alt="Last photo">`:"کوئی فوٹو";
+}
+async function shareRecord(rec){
+  const summary=`${rec.company} | #${rec.code} (${rec.mode})\nDate: ${rec.date} ${rec.time}\nLocation: ${rec.address}${rec.lat!=null?`\nGPS: ${rec.lat.toFixed(6)}, ${rec.lng.toFixed(6)}`:""}${rec.staff!=="-"?`\nStaff: ${rec.staff}`:""}${rec.note?`\nNote: ${rec.note}`:""}`;
+  try{
+    if(navigator.share&&rec.image){
+      const blob=await(await fetch(rec.image)).blob();
+      const file=new File([blob],`${rec.code}.jpg`,{type:"image/jpeg"});
+      if(navigator.canShare?.({files:[file]})){
+        await navigator.share({title:rec.code,text:summary,files:[file]});
+        return;
+      }
+      await navigator.share({title:rec.code,text:summary});
+      return;
+    }
+  }catch(e){if(e?.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(summary);toast("تفصیل کاپی ہوگئی؛ واٹس ایپ میں پیسٹ کریں")}
+  catch(e){toast("شیئر کی سہولت اس براؤزر میں دستیاب نہیں")}
+}
+function renderRecords(){
+  const c=$("recordsContainer");
+  if(!state.records.length){c.innerHTML='<div class="tilt-card" style="text-align:center;color:var(--muted)">ابھی تک کوئی ریکارڈ محفوظ نہیں۔</div>';return}
+  c.innerHTML=state.records.map(r=>`
+    <div class="record-card">
+      <img class="record-img" src="${r.image}" alt="${escapeHTML(r.code)}">
+      <div class="record-body">
+        <strong>#${escapeHTML(r.code)} — ${escapeHTML(r.mode)}</strong>
+        <div>${escapeHTML(r.date)} | ${escapeHTML(r.time)}</div>
+        <div>مقام: ${escapeHTML(r.address)}</div>
+        <div>اسٹاف: ${escapeHTML(r.staff||"-")} ${r.staffId?"| ID: "+escapeHTML(r.staffId):""}</div>
+        <div>GPS: ${r.lat==null?"دستیاب نہیں":escapeHTML(r.lat)+", "+escapeHTML(r.lng)}</div>
+        <div>ماخذ: ${escapeHTML(r.sourceType||"نامعلوم")}</div>
+        ${r.note?`<div style="color:#6ee7b7">نوٹ: ${escapeHTML(r.note)}</div>`:""}
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn primary" data-share="${Number(r.id)}">📤 شیئر</button>
+          <a class="btn" href="${r.image}" download="${escapeHTML(r.code)}.jpg" style="text-decoration:none">⬇️ ڈاؤن لوڈ</a>
+          <button class="btn danger" data-delete="${Number(r.id)}">حذف</button>
+        </div>
+      </div>
+    </div>`).join("");
+  c.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteRecord(Number(btn.dataset.delete))));
+  c.querySelectorAll("[data-share]").forEach(btn=>{
+    const rec=state.records.find(x=>Number(x.id)===Number(btn.dataset.share));
+    if(rec)btn.addEventListener("click",()=>shareRecord(rec));
+  });
+}
+async function deleteRecord(id){
+  const rec=state.records.find(r=>Number(r.id)===Number(id));
+  if(!rec)return;
+  if(rec.driveFileId){
+    if(state.auth?.uid===ADMIN_UID){
+      if(!confirm("یہ ریکارڈ فون، Google Drive اور Firestore سے حذف ہوگا۔ جاری رکھیں؟"))return;
+      try{await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});}
+      catch(e){toast("Drive سے حذف نہیں ہوا؛ مقامی ریکارڈ محفوظ رکھا گیا: "+e.message);return;}
+    }else if(!confirm("یہ تصویر Google Drive میں برقرار رہے گی۔ صرف اس فون سے ریکارڈ حذف ہوگا۔ جاری رکھیں؟"))return;
+  }
+  state.records=state.records.filter(r=>Number(r.id)!==Number(id));
+  await dbDelete(id);await refreshUI();toast("مقامی ریکارڈ حذف ہوگیا");
+}
+$("btnClearAll").addEventListener("click",async()=>{
+  if(!confirm("تمام مقامی ریکارڈ حذف کریں؟ Admin لاگ اِن ہونے پر Sync شدہ Drive تصاویر بھی حذف کی جائیں گی۔"))return;
+  const uploaded=state.records.filter(r=>r.driveFileId);
+  if(uploaded.length&&state.auth?.uid===ADMIN_UID){
+    for(const rec of uploaded){
+      try{await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});}
+      catch(e){toast("کچھ Drive فائلیں حذف نہ ہو سکیں؛ مقامی ریکارڈ صاف نہیں کیے گئے: "+e.message);return;}
+    }
+  }else if(uploaded.length){
+    if(!confirm("آپ Admin نہیں ہیں۔ Drive کی تصاویر برقرار رہیں گی، صرف فون کے ریکارڈ حذف ہوں گے۔ جاری رکھیں؟"))return;
+  }
+  state.records=[];await dbClear();await refreshUI();toast("تمام مقامی ریکارڈ حذف ہوگئے");
+});
+function csvCell(v){let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCsv(){
+  if(!state.records.length){toast("کوئی ریکارڈ موجود نہیں");return}
+  const headers=["Code","Mode","Date","Time","Staff","Staff ID","Company","Address","Latitude","Longitude","Accuracy","Note","Source","Location warning"];
+  const rows=state.records.map(r=>[r.code,r.mode,r.date,r.time,r.staff,r.staffId,r.company,r.address,r.lat,r.lng,r.accuracy,r.note,r.sourceType,r.antiFakeAlert].map(csvCell).join(","));
+  downloadBlob("\uFEFF"+headers.map(csvCell).join(",")+"\r\n"+rows.join("\r\n"),"KHR_Timemark_3D_Report.csv","text/csv;charset=utf-8");
+  toast("CSV رپورٹ تیار ہوگئی");
+}
+function downloadBlob(data,name,type){
+  const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$("btnExportCsv").addEventListener("click",exportCsv);$("btnQuickExport").addEventListener("click",exportCsv);
+$("btnExportJson").addEventListener("click",()=>downloadBlob(JSON.stringify({app:"KHR TIMEMARK 3D PRO",version:"2.8",exportedAt:new Date().toISOString(),records:state.records},null,2),"KHR_Timemark_3D_Backup.json","application/json"));
+$("btnImportJson").addEventListener("click",()=>$("jsonInput").click());
+$("jsonInput").addEventListener("change",e=>{
+  const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();
+  reader.onload=async()=>{
+    try{
+      const parsed=JSON.parse(reader.result),incoming=Array.isArray(parsed)?parsed:parsed.records;
+      if(!Array.isArray(incoming))throw Error("invalid");
+      const valid=incoming.filter(r=>r&&r.image&&r.code);if(!valid.length)throw Error("empty");
+      const existing=new Set(state.records.map(r=>r.id));
+      const toAdd=valid.filter(r=>!existing.has(r.id));
+      for(const r of toAdd){await dbPut(r)}
+      state.records=await dbGetAll();await refreshUI();
+      toast("بیک اپ ریکارڈز بحال ہوگئے");
+    }catch(err){toast("JSON بیک اپ درست نہیں")}
+  };
+  reader.readAsText(f);e.target.value="";
+});
+$("btnSaveConfig").addEventListener("click",saveConfig);
+window.addEventListener("pagehide",()=>{if(state.gpsWatch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(state.gpsWatch);stopCamera()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCamera()});
+safeLoad().then(()=>{authLoad();
+  if(state.auth){adminStatus(state.auth.uid===ADMIN_UID?"ایڈمن سیشن محفوظ ہے؛ ضرورت پر دوبارہ لاگ اِن کریں۔":"اسٹاف ڈیوائس سیشن محفوظ ہے؛ منظوری چیک کریں۔");retryPendingUploads()}
+});
+window.addEventListener("online",()=>{if(state.auth){cloudStatus("انٹرنیٹ واپس آگیا؛ Pending Sync شروع ہے۔");retryPendingUploads()}});
+window.addEventListener("offline",()=>cloudStatus("انٹرنیٹ بند ہے۔ نئی تصاویر فون میں محفوظ رہیں گی۔"));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.auth&&navigator.onLine)retryPendingUploads()});
+setInterval(()=>{if(!document.hidden&&state.auth&&navigator.onLine)retryPendingUploads()},90000);
+updateStamp();requestGps();startGpsWatch();setInterval(updateStamp,1000);
+})();
+</script>
+</body>
+</html>
