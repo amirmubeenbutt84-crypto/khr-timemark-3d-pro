@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#030712">
-<title>KHR TIMEMARK 3D PRO V2.8 — English / اردو</title>
+<title>KHR TIMEMARK 3D PRO V3.5 — Secure Edition</title>
 <style>
 :root{--bg:#030712;--panel:rgba(11,21,38,.82);--border:rgba(56,189,248,.28);--text:#f0f9ff;--muted:#8ea5c4;--green:#10b981;--blue:#38bdf8;--warn:#f59e0b;--red:#ef4444}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -123,8 +123,9 @@ html[lang="en"] body{font-family:system-ui,"Segoe UI",Arial,sans-serif}html[lang
   <div class="field-group"><label>روٹ / علاقہ</label><input id="cfgRoute" placeholder="مثال: لاہور، داروغہ والا"></div>
   <div class="field-group"><label>فوری نوٹ (تصویر پر چھپے گا)</label><input id="cfgNote" placeholder="دکان وزٹ / ڈیلیوری تفصیل"></div>
   <div class="btn-row"><button class="btn primary" id="btnSaveConfig">💾 محفوظ کریں</button></div>
-  <div class="tilt-card" id="cloudSyncCard">
-  <div class="card-title">☁️ کلاؤڈ کنکشن اور ڈیوائس منظوری <span class="tag">V2.8</span></div>
+</div>
+<div class="tilt-card" id="cloudSyncCard">
+  <div class="card-title">☁️ کلاؤڈ کنکشن اور ڈیوائس منظوری <span class="tag">V3.5 SECURE</span></div>
   <div class="field-group"><label>Firebase Web API Key</label><input id="firebaseApiKey" type="password" autocomplete="off" placeholder="Firebase API Key یہاں پیسٹ کریں"></div>
   <div class="field-group"><label>Google Apps Script Web App URL</label><input id="driveEndpoint" value="https://script.google.com/macros/s/AKfycbwOoIGZzqS7npGSDkHFSBwGzWnvCLEDDLCAKcXNON2PMP2pED38NEYt1Fpk23fE23UH_g/exec" readonly></div>
   <div class="btn-row"><button class="btn primary" id="btnCloudSave">💾 کلاؤڈ سیٹنگ محفوظ کریں</button><button class="btn info" id="btnDeviceConnect">📱 ڈیوائس رجسٹر کریں</button></div>
@@ -138,7 +139,6 @@ html[lang="en"] body{font-family:system-ui,"Segoe UI",Arial,sans-serif}html[lang
   <div class="small-note" id="adminStatus">ایڈمن کنکشن نہیں ہے۔</div>
   <div class="btn-row" style="margin-top:10px"><button class="btn info" id="btnLoadDevices">👥 ڈیوائسز دیکھیں</button><button class="btn info" id="btnLoadDrive">🖼️ Drive تصاویر دیکھیں</button></div>
   <div id="adminResults" class="small-note">ایڈمن لاگ اِن کے بعد ڈیوائسز یا تصاویر لوڈ کریں۔</div>
-  </div>
 </div></div></section>
 
 <nav class="bottom-nav"><button class="nav-btn active" data-view="view-dashboard"><span>🌐</span><span>3D ڈیش بورڈ</span></button><button class="nav-btn" data-view="view-camera"><span>📷</span><span>کیمرہ</span></button><button class="nav-btn" data-view="view-history"><span>🗂️</span><span>ریکارڈز</span></button><button class="nav-btn" data-view="view-setup"><span>⚙️</span><span>ترتیبات</span></button></nav>
@@ -173,23 +173,25 @@ html[lang="en"] body{font-family:system-ui,"Segoe UI",Arial,sans-serif}html[lang
  ];
  const urToEn=new Map(pairs), enToUr=new Map(pairs.map(([u,e])=>[e,u]));
  const attrNames=['placeholder','title','aria-label'];
- function convertText(t,toEn){let map=toEn?urToEn:enToUr;if(map.has(t))return map.get(t);let out=t;for(const [a,b] of pairs){const from=toEn?a:b,to=toEn?b:a;if(out.includes(from))out=out.split(from).join(to)}return out}
+ function convertText(t,toEn){let map=toEn?urToEn:enToUr;if(map.has(t))return map.get(t);let out=t;
+ if(toEn){out=out.replace(/^ریکارڈ محفوظ ہوگیا:?/,'Record saved:').replace(/^تصویر محفوظ ہوگئی:?/,'Photo saved:').replace(/^GPS فعال \(±([^)]*)\)/,'GPS Active (±$1)').replace(/^مقام:\s*/,'Location: ').replace(/^اسٹاف:\s*/,'Staff: ').replace(/^کمپنی:\s*/,'Company: ').replace(/^موڈ:\s*/,'Mode: ').replace(/^Sync ابھی مکمل نہیں ہوا/,'Sync is not complete').replace(/^ڈیوائس کی موجودہ حالت:/,'Current device status:').replace(/^ڈیوائس منظور شدہ ہے/,'Device approved').replace(/^Pending تصاویر Sync ہو رہی ہیں:/,'Syncing pending photos:');}
+ else{out=out.replace(/^Record saved:/,'ریکارڈ محفوظ ہوگیا:').replace(/^Photo saved:/,'تصویر محفوظ ہوگئی:').replace(/^GPS Active \(±([^)]*)\)/,'GPS فعال (±$1)').replace(/^Location:\s*/,'مقام: ').replace(/^Staff:\s*/,'اسٹاف: ').replace(/^Company:\s*/,'کمپنی: ').replace(/^Mode:\s*/,'موڈ: ').replace(/^Current device status:/,'ڈیوائس کی موجودہ حالت:').replace(/^Device approved/,'ڈیوائس منظور شدہ ہے').replace(/^Syncing pending photos:/,'زیرِ انتظار تصاویر Sync ہو رہی ہیں:');}
+ return out}
  function translate(root,toEn){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!n.parentElement||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName))continue;const v=convertText(n.nodeValue,toEn);if(v!==n.nodeValue)n.nodeValue=v}if(root.querySelectorAll){root.querySelectorAll('*').forEach(el=>attrNames.forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),nv=convertText(v,toEn);if(v!==nv)el.setAttribute(a,nv)}}))}}
  let lang=localStorage.getItem('khr_timemark_language')||'ur';
  function apply(){const en=lang==='en';document.documentElement.lang=en?'en':'ur';document.documentElement.dir=en?'ltr':'rtl';translate(document.body,en);const b=document.getElementById('btnLanguage');if(b)b.textContent=en?'اردو':'English';}
- function initLanguage(){const b=document.getElementById('btnLanguage');if(!b)return;b.addEventListener('click',()=>{lang=lang==='ur'?'en':'ur';try{localStorage.setItem('khr_timemark_language',lang)}catch(e){}apply()});apply();if(!window.__khrLangObserver){const obs=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms){if(m.type==='characterData'){m.target.nodeValue=convertText(m.target.nodeValue,true)}else m.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=convertText(node.nodeValue,true);else if(node.nodeType===Node.ELEMENT_NODE)translate(node,true)})}});obs.observe(document.body,{subtree:true,childList:true,characterData:true});window.__khrLangObserver=obs;}}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLanguage,{once:true});else initLanguage();
+ document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('btnLanguage');if(b)b.addEventListener('click',()=>{lang=lang==='ur'?'en':'ur';localStorage.setItem('khr_timemark_language',lang);apply()});apply();let queued=false;const roots=new Set();const obs=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms){for(const node of m.addedNodes||[]){if(node.nodeType===Node.ELEMENT_NODE)roots.add(node)}}if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;for(const root of roots)if(root.isConnected)translate(root,true);roots.clear()})}});obs.observe(document.body,{subtree:true,childList:true,characterData:false});});
 })();
 </script>
 
 <script>
 (() => {
 "use strict";
-const CFG_KEY="khr_timemark_cfg_v2", LEGACY_REC_KEY="khr_timemark_recs_v2";
+const CFG_KEY="khr_timemark_cfg_v3", LEGACY_REC_KEY="khr_timemark_recs_v2";
 const DB_NAME="KHR_Timemark_DB", STORE_NAME="records";
 const state={
   mode:"Work Attendance",facingMode:"environment",zoom:1,showGrid:false,
-  stream:null,torchOn:false,cameraStarting:false,gpsWatch:null,db:null,
+  stream:null,torchOn:false,cameraStarting:false,cameraSwitchBusy:false,cameraRequestId:0,gpsWatch:null,db:null,
   gps:{lat:null,lng:null,acc:null,address:"لاہور، پاکستان",fakeAlert:false},
   config:{company:"KHR Chemicals (Pvt) Ltd",staff:"",staffId:"",route:"",note:"",firebaseApiKey:""},
   auth:null,
@@ -200,6 +202,24 @@ const video=$("videoFeed"),canvas=$("previewCanvas"),toastBox=$("toastBox");
 let toastTimer;
 function toast(message){toastBox.textContent=message;toastBox.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastBox.classList.remove("show"),2800)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function safeImageData(value){
+  if(typeof value!=="string"||value.length>6*1024*1024)return "";
+  const m=value.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+  return m&&m[2].trim()?value:"";
+}
+function validImportedRecord(r){
+  if(!r||typeof r!=="object"||Array.isArray(r))return false;
+  if(!(typeof r.id==="number"&&Number.isFinite(r.id))&&!(typeof r.id==="string"&&r.id.length>0&&r.id.length<=120))return false;
+  if(typeof r.code!=="string"||!r.code.trim()||r.code.length>100||!safeImageData(r.image))return false;
+  if(r.date!==undefined&&typeof r.date!=="string")return false;
+  if(r.time!==undefined&&typeof r.time!=="string")return false;
+  if(r.lat!==undefined&&r.lat!==null&&(!Number.isFinite(Number(r.lat))||Math.abs(Number(r.lat))>90))return false;
+  if(r.lng!==undefined&&r.lng!==null&&(!Number.isFinite(Number(r.lng))||Math.abs(Number(r.lng))>180))return false;
+  if(r.accuracy!==undefined&&r.accuracy!==null&&(!Number.isFinite(Number(r.accuracy))||Number(r.accuracy)<0))return false;
+  for(const k of ["mode","address","staff","staffId","company","note","sourceType"]){if(r[k]!==undefined&&typeof r[k]!=="string")return false;}
+  return true;
+}
 
 function openDB(){
   return new Promise((resolve,reject)=>{
@@ -234,26 +254,38 @@ async function dbPut(rec){
   });
 }
 async function dbDelete(id){
+  return dbDeleteMany([id]);
+}
+async function dbDeleteMany(ids){
   if(!state.db)return;
-  return new Promise(resolve=>{
-    const tx=state.db.transaction(STORE_NAME,"readwrite");
-    tx.objectStore(STORE_NAME).delete(id);
+  const uniqueIds=[...new Set((ids||[]).filter(id=>id!==undefined&&id!==null))];
+  if(!uniqueIds.length)return;
+  return new Promise((resolve,reject)=>{
+    let tx;
+    try{
+      tx=state.db.transaction(STORE_NAME,"readwrite");
+      const store=tx.objectStore(STORE_NAME);
+      uniqueIds.forEach(id=>store.delete(id));
+    }catch(err){reject(err);return}
     tx.oncomplete=()=>resolve();
-    tx.onerror=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error("IndexedDB batch delete failed"));
+    tx.onabort=()=>reject(tx.error||new Error("IndexedDB batch delete aborted"));
   });
 }
 async function dbClear(){
   if(!state.db)return;
-  return new Promise(resolve=>{
+  return new Promise((resolve,reject)=>{
     const tx=state.db.transaction(STORE_NAME,"readwrite");
     tx.objectStore(STORE_NAME).clear();
     tx.oncomplete=()=>resolve();
-    tx.onerror=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error("IndexedDB clear failed"));
+    tx.onabort=()=>reject(tx.error||new Error("IndexedDB clear aborted"));
   });
 }
 
 async function safeLoad(){
   try{state.config={...state.config,...JSON.parse(localStorage.getItem(CFG_KEY)||"{}")}}catch(e){}
+  try{state.config.firebaseApiKey=sessionStorage.getItem("khr_timemark_api_key_v30")||""}catch(e){state.config.firebaseApiKey=""}
   $("cfgCompany").value=state.config.company;$("cfgStaff").value=state.config.staff;$("cfgStaffId").value=state.config.staffId;$("cfgRoute").value=state.config.route;$("cfgNote").value=state.config.note;
   $("firebaseApiKey").value=state.config.firebaseApiKey||"";
   try{
@@ -275,23 +307,24 @@ async function safeLoad(){
 }
 function saveConfig(){
   state.config={...state.config,company:$("cfgCompany").value.trim()||"KHR Chemicals (Pvt) Ltd",staff:$("cfgStaff").value.trim(),staffId:$("cfgStaffId").value.trim(),route:$("cfgRoute").value.trim(),note:$("cfgNote").value.trim(),firebaseApiKey:$("firebaseApiKey").value.trim()};
-  try{localStorage.setItem(CFG_KEY,JSON.stringify(state.config));toast("ترتیبات محفوظ ہو گئیں")}catch(e){toast("ترتیبات محفوظ نہیں ہو سکیں")}
+  const safeConfig={...state.config};delete safeConfig.firebaseApiKey;
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(safeConfig));toast("ترتیبات محفوظ ہو گئیں")}catch(e){toast("ترتیبات محفوظ نہیں ہو سکیں")}
   updateStamp();updateDashboard();
 }
 async function refreshUI(){
   updateDashboard();renderRecords();updateLastThumb();
 }
 /* =========================================================
-   KHR TIMEMARK V2.8 — FIREBASE + DRIVE SYNC
+   KHR TIMEMARK V3.1 — FIREBASE + DRIVE SYNC
    Staff: Firebase anonymous auth + pending device approval.
    Admin: Firebase email/password auth.
 ========================================================= */
-const AUTH_KEY="khr_timemark_auth_v28";
+const AUTH_KEY="khr_timemark_auth_v31";
 const DRIVE_URL="https://script.google.com/macros/s/AKfycbwOoIGZzqS7npGSDkHFSBwGzWnvCLEDDLCAKcXNON2PMP2pED38NEYt1Fpk23fE23UH_g/exec";
-const ADMIN_UID="1NGaYuHxekhLSWw2WyxlxKZ7k752";
+
 function cloudStatus(msg){$("cloudStatus").textContent=msg}
 function adminStatus(msg){$("adminStatus").textContent=msg}
-function apiKey(){return String(state.config.firebaseApiKey||$("firebaseApiKey").value||"").trim()}
+function apiKey(){return String(state.config.firebaseApiKey||sessionStorage.getItem("khr_timemark_api_key_v30")||$("firebaseApiKey").value||"").trim()}
 function authSave(){try{sessionStorage.setItem(AUTH_KEY,JSON.stringify(state.auth));localStorage.removeItem("khr_timemark_auth_v26")}catch(e){}}
 function authLoad(){try{state.auth=JSON.parse(sessionStorage.getItem(AUTH_KEY)||"null")}catch(e){state.auth=null}try{localStorage.removeItem("khr_timemark_auth_v26")}catch(e){}}
 async function firebaseRequest(url,body){
@@ -303,7 +336,8 @@ async function firebaseRequest(url,body){
 async function firebaseSignIn(email,password){
   const key=apiKey();if(!key)throw new Error("پہلے Firebase API Key محفوظ کریں");
   const data=await firebaseRequest("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(key),{email,password,returnSecureToken:true});
-  state.auth={uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"admin",email:data.email||email};authSave();return data;
+  // Return temporary credentials only. Admin role is committed after admin_check succeeds.
+  return {uid:data.localId,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,role:"admin",email:data.email||email};
 }
 async function firebaseAnonymous(){
   const key=apiKey();if(!key)throw new Error("پہلے Firebase API Key محفوظ کریں");
@@ -362,7 +396,7 @@ async function postDrive(payload){
 }
 const syncingRecordIds=new Set();
 let syncQueueRunning=false;
-async function syncRecordToDrive(rec,approvalChecked=false){
+async function syncRecordToDrive(rec,approvalChecked=false,deferUI=false){
   if(!rec||!rec.image||rec.driveUploaded||syncingRecordIds.has(String(rec.id)))return;
   syncingRecordIds.add(String(rec.id));
   try{
@@ -371,13 +405,29 @@ async function syncRecordToDrive(rec,approvalChecked=false){
     const token=await ensureToken();
     const result=await postDrive({action:"upload",idToken:token,imageData:rec.image,record:{id:String(rec.code||rec.id),mode:rec.mode,staffName:rec.staff,staffId:rec.staffId,company:rec.company,gps:rec.address,latitude:rec.lat,longitude:rec.lng,accuracy:rec.accuracy,capturedAt:rec.iso,timestamp:rec.iso}});
     if(!result.fileId&&!result.driveFileId)throw new Error("سرور نے کامیابی بتائی مگر Drive File ID واپس نہیں دی؛ تصدیق ضروری ہے");
-    rec.driveUploaded=true;rec.driveFileId=result.fileId||result.driveFileId||"";rec.driveUrl=result.driveUrl||"";rec.cloudRecordId=result.recordId||String(rec.code||rec.id);rec.firestoreSaved=!!result.firestoreSaved;rec.syncStatus=result.firestoreSaved?"synced":"drive_only";rec.syncError=result.firestoreSaved?"":(result.firestoreMessage||"Firestore ریکارڈ کی تصدیق نہیں ہوئی");
-    await dbPut(rec);await refreshUI();
+    rec.driveUploaded=true;rec.driveFileId=result.fileId||result.driveFileId||"";rec.driveUrl=result.driveUrl||"";rec.cloudRecordId=result.recordId||String(rec.code||rec.id);rec.firestoreSaved=!!result.firestoreSaved;rec.serverUploadedAt=result.uploadedAt||"";rec.syncStatus=result.firestoreSaved?"synced":"drive_only";rec.syncError=result.firestoreSaved?"":(result.firestoreMessage||"Firestore ریکارڈ کی تصدیق نہیں ہوئی");
+    await dbPut(rec);if(!deferUI)await refreshUI();
     cloudStatus(result.firestoreSaved?"تصویر Drive اور Firestore دونوں میں محفوظ ہوگئی۔":"تصویر Drive میں محفوظ ہے؛ Firestore ریکارڈ کی تصدیق باقی ہے۔");
   }catch(err){
     rec.syncStatus="pending";rec.syncError=err.message;try{await dbPut(rec)}catch(e){};
     if(err.message!=="Device approval pending"&&err.message!=="Device rejected by admin")cloudStatus("Sync ابھی مکمل نہیں ہوا؛ تصویر فون میں محفوظ ہے۔ "+err.message);
   }finally{syncingRecordIds.delete(String(rec.id))}
+}
+async function retryFirestoreForRecord(rec){
+  try{
+    const token=await ensureToken();
+    const out=await postDrive({action:"retry_firestore",idToken:token,fileId:rec.driveFileId});
+    if(!out.firestoreSaved)throw new Error(out.message||"Firestore save pending");
+    rec.firestoreSaved=true;rec.syncStatus="synced";rec.syncError="";
+    rec.cloudRecordId=out.recordId||rec.cloudRecordId;rec.serverUploadedAt=out.uploadedAt||rec.serverUploadedAt;
+    await dbPut(rec);cloudStatus("Drive Only ریکارڈ اب Firestore میں بھی محفوظ ہوگیا۔");
+    return true;
+  }catch(e){
+    rec.syncStatus="drive_only";rec.syncError=e?.message||String(e);
+    try{await dbPut(rec)}catch(ignore){rec.syncError+=" | مقامی حالت محفوظ نہیں ہو سکی"}
+    cloudStatus("Drive تصویر محفوظ ہے؛ Firestore دوبارہ کوشش ناکام: "+rec.syncError);
+    return false;
+  }
 }
 async function retryPendingUploads(){
   if(syncQueueRunning||!state.auth)return;
@@ -385,17 +435,27 @@ async function retryPendingUploads(){
   syncQueueRunning=true;
   try{
     if(state.auth.role==="staff")await ensureDeviceApproved();
-    const pending=state.records.filter(r=>r.image&&!r.driveUploaded);
+    const pending=state.records.filter(r=>r.image&&(!r.driveUploaded||(r.driveUploaded&&!r.firestoreSaved)));
     if(!pending.length){cloudStatus("تمام دستیاب تصاویر پہلے ہی Sync ہیں۔");return}
     cloudStatus("Pending تصاویر Sync ہو رہی ہیں: "+pending.length);
-    for(const rec of pending)await syncRecordToDrive(rec,true);
+    for(let i=0;i<pending.length;i++){const rec=pending[i];if(rec.driveUploaded&&!rec.firestoreSaved)await retryFirestoreForRecord(rec);else await syncRecordToDrive(rec,true,true)}
+    await refreshUI();
   }catch(err){
     if(err.message!=="Device approval pending"&&err.message!=="Device rejected by admin")cloudStatus("Sync نہیں ہوسکا: "+err.message);
   }finally{syncQueueRunning=false}
 }
 async function adminAction(action,extra={}){
-  if(!state.auth||state.auth.uid!==ADMIN_UID)throw new Error("ایڈمن لاگ اِن درکار ہے");
-  const token=await ensureToken();return postDrive({action,idToken:token,...extra});
+  if(!state.auth||state.auth.role!=="admin")throw new Error("ایڈمن لاگ اِن درکار ہے");
+  const token=await ensureToken();
+  // Admin lists default to a fresh server read; callers may explicitly opt out.
+  const refreshExtra=(action==="list_drive"||action==="list_devices")&&extra.forceRefresh===undefined
+    ?{...extra,forceRefresh:true}:extra;
+  return postDrive({action,idToken:token,...refreshExtra});
+}
+function showPartialDeleteWarning(message){
+  const warning=message||"⚠️ جزوی حذف: Drive فائل Trash میں منتقل ہو چکی ہے، لیکن Firestore ریکارڈ ابھی باقی ہے۔ مقامی ریکارڈ محفوظ رکھا گیا ہے؛ بعد میں Firestore صفائی دوبارہ کریں۔";
+  cloudStatus(warning);
+  toast(warning);
 }
 function renderAdminResults(data,type){
   const box=$("adminResults");
@@ -407,15 +467,29 @@ function renderAdminResults(data,type){
   }else{
     const items=data.photos||[];
     box.innerHTML=items.length?items.map(p=>`<div class="record-card"><div class="record-body"><strong>${escapeHTML(p.fileName)}</strong><div>اسٹاف: ${escapeHTML(p.staffName||"-")} | ID: ${escapeHTML(p.staffId||"-")}</div><div>قسم: ${escapeHTML(p.category||p.folder||"-")}</div><div>وقت: ${escapeHTML(p.capturedAt||p.createdAt||"-")}</div><a class="btn info" href="${escapeHTML(p.driveUrl)}" target="_blank" rel="noopener">Google Drive میں کھولیں</a> <button class="btn danger" data-cloud-delete="${escapeHTML(p.fileId)}" data-record-id="${escapeHTML(p.recordId||"")}">Drive سے حذف</button></div></div>`).join(""):`Drive میں کوئی تصویر نہیں ملی۔`;
-    box.querySelectorAll("[data-cloud-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("یہ تصویر Google Drive اور Firestore سے مستقل حذف کر دیں؟"))return;try{const out=await adminAction("delete_drive",{fileId:b.dataset.cloudDelete,recordId:b.dataset.recordId||""});toast(out.message||"Cloud record deleted");const latest=await adminAction("list_drive");renderAdminResults(latest,"photos")}catch(e){toast("Cloud delete ناکام: "+e.message)}}));
+    box.querySelectorAll("[data-cloud-delete]").forEach(b=>b.addEventListener("click",async()=>{
+      if(!confirm("یہ تصویر Google Drive Trash اور Firestore سے حذف کرنے کی کوشش کریں؟"))return;
+      b.disabled=true;
+      try{
+        const out=await adminAction("delete_drive",{fileId:b.dataset.cloudDelete,recordId:b.dataset.recordId||""});
+        if(out.partialFailure){
+          showPartialDeleteWarning(out.message);
+        }else{
+          toast(out.message||"Cloud record deleted");
+        }
+        const latest=await adminAction("list_drive",{forceRefresh:true});
+        renderAdminResults(latest,"photos");
+      }catch(e){toast("Cloud delete ناکام: "+e.message)}
+      finally{b.disabled=false}
+    }));
   }
 }
 async function changeDevice(uid,status){
-  try{const data=await adminAction("set_device",{uid,status});toast(data.message||"ڈیوائس کی حالت تبدیل ہوگئی");const list=await adminAction("list_devices");renderAdminResults(list,"devices")}catch(e){toast("ڈیوائس اپڈیٹ نہیں ہوئی: "+e.message)}
+  try{const data=await adminAction("set_device",{uid,status});toast(data.message||"ڈیوائس کی حالت تبدیل ہوگئی");const list=await adminAction("list_devices",{forceRefresh:true});renderAdminResults(list,"devices")}catch(e){toast("ڈیوائس اپڈیٹ نہیں ہوئی: "+e.message)}
 }
 $("btnCloudSave").addEventListener("click",()=>{
   state.config.firebaseApiKey=$("firebaseApiKey").value.trim();
-  try{localStorage.setItem(CFG_KEY,JSON.stringify(state.config));cloudStatus(state.config.firebaseApiKey?"Firebase API Key محفوظ ہوگئی۔ اب ڈیوائس رجسٹر کریں۔":"API Key درج کریں۔")}catch(e){cloudStatus("سیٹنگ محفوظ نہیں ہوسکی")}
+  try{if(state.config.firebaseApiKey)sessionStorage.setItem("khr_timemark_api_key_v30",state.config.firebaseApiKey);else sessionStorage.removeItem("khr_timemark_api_key_v30");const safeConfig={...state.config};delete safeConfig.firebaseApiKey;localStorage.setItem(CFG_KEY,JSON.stringify(safeConfig));cloudStatus(state.config.firebaseApiKey?"Firebase API Key صرف اس سیشن کے لیے محفوظ ہوگئی۔":"API Key درج کریں۔")}catch(e){cloudStatus("سیٹنگ محفوظ نہیں ہوسکی")}
 });
 $("btnDeviceConnect").addEventListener("click",async()=>{
   try{
@@ -439,20 +513,30 @@ $("btnAdminLogin").addEventListener("click",async()=>{
   try{
     const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
     if(!email||!password)throw new Error("ای میل اور پاس ورڈ درج کریں");
-    await firebaseSignIn(email,password);
-    if(state.auth.uid!==ADMIN_UID){state.auth=null;sessionStorage.removeItem(AUTH_KEY);throw new Error("یہ اکاؤنٹ TIMEMARK ایڈمن نہیں ہے")}
+    const pendingAdminAuth=await firebaseSignIn(email,password);
+    await postDrive({action:"admin_check",idToken:pendingAdminAuth.idToken});
+    state.auth=pendingAdminAuth;state.auth.role="admin";authSave();
     $("adminPassword").value="";adminStatus("ایڈمن لاگ اِن کامیاب: "+email);cloudStatus("ایڈمن کنکشن فعال ہے۔");
-  }catch(e){adminStatus("لاگ اِن ناکام: "+e.message)}
+  }catch(e){
+    // firebaseSignIn uses temporary credentials, so the current staff/admin session remains untouched.
+    adminStatus("لاگ اِن ناکام: "+e.message);
+  }
 });
-$("btnCloudLogout").addEventListener("click",()=>{state.auth=null;sessionStorage.removeItem(AUTH_KEY);adminStatus("لاگ آؤٹ ہوگیا");cloudStatus("کلاؤڈ لاگ اِن ختم ہوگیا")});
-$("btnLoadDevices").addEventListener("click",async()=>{try{const d=await adminAction("list_devices");renderAdminResults(d,"devices")}catch(e){$("adminResults").textContent="ڈیوائسز نہیں کھل سکیں: "+e.message}});
-$("btnLoadDrive").addEventListener("click",async()=>{try{const d=await adminAction("list_drive");renderAdminResults(d,"photos")}catch(e){$("adminResults").textContent="Drive تصاویر نہیں کھل سکیں: "+e.message}});
+$("btnCloudLogout").addEventListener("click",()=>{
+  const endedRole=state.auth?.role;
+  state.auth=null;sessionStorage.removeItem(AUTH_KEY);
+  adminStatus(endedRole==="admin"?"ایڈمن لاگ آؤٹ ہوگیا۔ اس براؤزر کا فعال اسٹاف سیشن بھی ختم ہوگیا؛ اسٹاف ڈیوائس کو دوبارہ کنیکٹ/رجسٹر کرنا پڑ سکتا ہے۔":"لاگ آؤٹ ہوگیا");
+  cloudStatus(endedRole==="admin"?"کلاؤڈ سیشن ختم ہوگیا؛ اسٹاف ڈیوائس کو دوبارہ کنیکٹ کریں۔":"کلاؤڈ لاگ اِن ختم ہوگیا");
+});
+$("btnLoadDevices").addEventListener("click",async()=>{try{const d=await adminAction("list_devices",{forceRefresh:true});renderAdminResults(d,"devices")}catch(e){$("adminResults").textContent="ڈیوائسز نہیں کھل سکیں: "+e.message}});
+$("btnLoadDrive").addEventListener("click",async()=>{try{const d=await adminAction("list_drive",{forceRefresh:true});renderAdminResults(d,"photos")}catch(e){$("adminResults").textContent="Drive تصاویر نہیں کھل سکیں: "+e.message}});
 
 document.querySelectorAll("[data-tilt]").forEach(card=>{
   card.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
   card.addEventListener("pointerleave",()=>card.style.transform="");
 });
 function goView(id){
+  if(id!=="view-camera")stopCamera();
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
   if(id==="view-camera")startCamera();if(id==="view-history")renderRecords();if(id==="view-dashboard")updateDashboard();
@@ -473,11 +557,13 @@ function requestGps(){
     updateStamp();updateDashboard();
   },err=>{pill.className="pill warn";pill.textContent=err.code===1?"GPS اجازت درکار":"GPS سگنل دستیاب نہیں"},{enableHighAccuracy:true,timeout:15000,maximumAge:5000});
 }
+let lastGpsUiUpdate=0;
 function startGpsWatch(){
   if(!navigator.geolocation||state.gpsWatch!==null)return;
   state.gpsWatch=navigator.geolocation.watchPosition(pos=>{
     const c=pos.coords;state.gps.lat=c.latitude;state.gps.lng=c.longitude;state.gps.acc=c.accuracy;
-    state.gps.fakeAlert=(c.latitude===0&&c.longitude===0)||c.accuracy>1000;updateStamp();updateDashboard();
+    state.gps.fakeAlert=(c.latitude===0&&c.longitude===0)||c.accuracy>1000;
+    const now=Date.now();if(now-lastGpsUiUpdate>=1000){lastGpsUiUpdate=now;updateStamp();updateDashboard()}
     $("dashGpsPill").className=state.gps.fakeAlert?"pill warn":"pill";
     $("dashGpsPill").textContent=state.gps.fakeAlert?"مقام کی درستگی مشکوک":`GPS فعال (±${Math.round(c.accuracy)}m)`;
   },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
@@ -485,61 +571,37 @@ function startGpsWatch(){
 $("btnRefreshGps").addEventListener("click",()=>{requestGps();toast("GPS اپڈیٹ کی درخواست بھیج دی گئی")});
 
 async function stopCamera(){
-  const old=state.stream;state.stream=null;state.torchOn=false;
-  if(old){
-    const track=old.getVideoTracks()[0];
-    if(track&&track.readyState==="live"){try{await track.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
-    old.getTracks().forEach(t=>t.stop());
-  }
-  if(video.srcObject)video.srcObject=null;
-  updateTorchButton();
+  state.cameraRequestId++;
+  const old=state.stream;state.stream=null;state.torchOn=false;state.cameraStarting=false;
+  if(old){const track=old.getVideoTracks()[0];if(track&&track.readyState==="live"){try{await track.applyConstraints({advanced:[{torch:false}]})}catch(e){}}old.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}
+  if(video.srcObject)video.srcObject=null;updateTorchButton();
 }
 async function startCamera(){
-  if(state.cameraStarting)return;
-  if(state.stream&&state.stream.getVideoTracks().some(t=>t.readyState==="live"))return;
   if(!navigator.mediaDevices?.getUserMedia){toast("کیمرہ کے لیے HTTPS یا محفوظ براؤزر درکار ہے");return}
-  state.cameraStarting=true;
+  if(state.cameraStarting)await stopCamera();
+  if(state.stream&&state.stream.getVideoTracks().some(t=>t.readyState==="live"))return;
+  const requestId=++state.cameraRequestId;state.cameraStarting=true;
   try{
-    await stopCamera();
     let stream;
-    try{
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:state.facingMode},width:{ideal:1280},height:{ideal:960}},audio:false});
-    }catch(firstError){
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:state.facingMode},width:{ideal:1280},height:{ideal:720}},audio:false});
-    }
-    state.stream=stream;video.srcObject=stream;
-    video.style.transform=state.facingMode==="user"?`scale(${state.zoom}) scaleX(-1)`:`scale(${state.zoom})`;
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:state.facingMode},width:{ideal:1280},height:{ideal:960}},audio:false})}
+    catch(firstError){if(requestId!==state.cameraRequestId)return;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:state.facingMode},width:{ideal:1280},height:{ideal:720}},audio:false})}
+    if(requestId!==state.cameraRequestId){stream.getTracks().forEach(t=>t.stop());return}
+    state.stream=stream;video.srcObject=stream;video.style.transform=state.facingMode==="user"?`scale(${state.zoom}) scaleX(-1)`:`scale(${state.zoom})`;
     await video.play().catch(()=>{});
-    updateCameraButtons();updateTorchButton();
-    toast(state.facingMode==="user"?"فرنٹ کیمرہ فعال":"بیک کیمرہ فعال");
-  }catch(err){toast("کیمرہ نہیں کھل سکا؛ اجازت، HTTPS اور کیمرہ استعمال چیک کریں")}
-  finally{state.cameraStarting=false}
+    if(requestId!==state.cameraRequestId){stream.getTracks().forEach(t=>t.stop());return}
+    updateCameraButtons();updateTorchButton();toast(state.facingMode==="user"?"فرنٹ کیمرہ فعال":"بیک کیمرہ فعال — فلیش کے لیے 🔦 دبائیں");
+  }catch(err){if(requestId===state.cameraRequestId)toast("کیمرہ نہیں کھل سکا؛ اجازت، HTTPS اور کیمرہ استعمال چیک کریں")}
+  finally{if(requestId===state.cameraRequestId)state.cameraStarting=false}
 }
-async function switchCamera(){
-  const target=state.facingMode==="environment"?"user":"environment";
-  state.facingMode=target;await stopCamera();await startCamera();
-}
-function updateCameraButtons(){
-  $("btnCameraMode").textContent=state.facingMode==="user"?"🤳 فرنٹ کیمرہ":"📷 بیک کیمرہ";
-  $("btnSwitchCam").textContent=state.facingMode==="user"?"🔄 فرنٹ":"🔄 بیک";
-}
-function updateTorchButton(){
-  const btn=$("btnTorch");btn.textContent=state.torchOn?"🔦 فلیش آن":"🔦 فلیش بند";
-  btn.style.borderColor=state.torchOn?"#fbbf24":"";
-  btn.style.color=state.torchOn?"#fcd34d":"#fff";
-  btn.disabled=state.facingMode!=="environment";
-  btn.style.opacity=state.facingMode!=="environment"?".55":"1";
-}
+async function switchCamera(){if(state.cameraSwitchBusy)return;state.cameraSwitchBusy=true;const oldMode=state.facingMode,target=oldMode==="environment"?"user":"environment";const a=$("btnSwitchCam"),b=$("btnCameraMode");if(a)a.disabled=true;if(b)b.disabled=true;try{await stopCamera();state.facingMode=target;await startCamera();if(!state.stream)state.facingMode=oldMode;updateCameraButtons()}finally{state.cameraSwitchBusy=false;if(a)a.disabled=false;if(b)b.disabled=false;updateCameraButtons()}}
+function updateCameraButtons(){$("btnCameraMode").textContent=state.facingMode==="user"?"🤳 فرنٹ کیمرہ":"📷 بیک کیمرہ";$("btnSwitchCam").textContent=state.facingMode==="user"?"🔄 فرنٹ":"🔄 بیک"}
+function updateTorchButton(){const btn=$("btnTorch");if(!btn)return;btn.textContent=state.torchOn?"🔦 فلیش آن":"🔦 فلیش بند";btn.style.borderColor=state.torchOn?"#fbbf24":"";btn.style.color=state.torchOn?"#fcd34d":"#fff";btn.disabled=state.facingMode!=="environment"||!state.stream;btn.style.opacity=btn.disabled?".55":"1";btn.title="بیک کیمرے کی فلیش؛ فون اور براؤزر کی سپورٹ ضروری ہے"}
 async function toggleTorch(){
-  if(!state.stream){toast("پہلے کیمرہ کھولیں");return}
-  if(state.facingMode!=="environment"){toast("فلیش کے لیے بیک کیمرہ منتخب کریں");return}
-  const track=state.stream.getVideoTracks()[0],caps=track?.getCapabilities?.();
-  if(!caps?.torch){toast("اس فون/براؤزر میں فلیش کنٹرول دستیاب نہیں");return}
-  try{
-    const next=!state.torchOn;
-    await track.applyConstraints({advanced:[{torch:next}]});
-    state.torchOn=next;updateTorchButton();toast(next?"فلیش لائٹ آن":"فلیش لائٹ بند");
-  }catch(e){state.torchOn=false;updateTorchButton();toast("فلیش آن نہیں ہو سکی؛ ڈیوائس سپورٹ چیک کریں")}
+  if(!state.stream){toast("پہلے بیک کیمرہ کھولیں");return}if(state.facingMode!=="environment"){toast("فلیش کے لیے بیک کیمرہ منتخب کریں");return}
+  const track=state.stream.getVideoTracks()[0];if(!track||track.readyState!=="live"){toast("بیک کیمرہ فعال نہیں");return}
+  const next=!state.torchOn;
+  try{const caps=typeof track.getCapabilities==="function"?track.getCapabilities():{};if(caps&&caps.torch===false){toast("اس کیمرے میں فلیش کنٹرول دستیاب نہیں");return}await track.applyConstraints({advanced:[{torch:next}]});state.torchOn=next;updateTorchButton();toast(next?"بیک کیمرہ فلیش لائٹ آن ہوگئی":"فلیش لائٹ بند ہوگئی")}
+  catch(e){state.torchOn=false;updateTorchButton();toast("فلیش آن نہیں ہو سکی؛ Chrome، HTTPS اور فون کی torch سپورٹ چیک کریں")}
 }
 $("btnSwitchCam").addEventListener("click",switchCamera);
 $("btnCameraMode").addEventListener("click",switchCamera);
@@ -586,48 +648,42 @@ function updateDashboard(){
   [["Work Attendance","cntAtt","barAtt"],["Field Visit","cntVisit","barVisit"],["Delivery Proof","cntDel","barDel"],["Inspection","cntIns","barIns"]].forEach(([key,c,b])=>{$(c).textContent=counts[key];$(b).style.height=height(counts[key])});
 }
 function wrapLines(ctx,text,maxWidth){
-  const words=String(text||"").split(/\s+/).filter(Boolean);
-  const lines=[];let line="";
-  for(const w of words){
-    const test=line?line+" "+w:w;
-    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}
-    else line=test;
-  }
-  if(line)lines.push(line);
-  return lines.length?lines:[""];
+  const words=String(text||"").split(/\s+/).filter(Boolean);const lines=[];let line="";
+  for(const word of words){let part="";for(const ch of Array.from(word)){const test=part+ch;if(ctx.measureText(test).width>maxWidth&&part){if(line){lines.push(line);line=""}lines.push(part);part=ch}else part=test}if(!part)continue;const test=line?line+" "+part:part;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=part}else line=test}
+  if(line)lines.push(line);return lines.length?lines:[""];
 }
 function drawStamp(ctx,w,h,record){
   const pad=Math.round(w*.025),boxW=w-pad*2,innerX=pad+16,maxTextW=boxW-32;
   const fs=Math.max(16,Math.round(w/44)),subFs=Math.max(13,Math.round(fs*.8)),lineGap=Math.round(subFs*1.38);
   ctx.save();
   const lines=[];
-  ctx.font=`bold ${fs}px sans-serif`;
-  wrapLines(ctx,`${record.company} | ${record.code}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${fs}px sans-serif`,color:"#34d399",h:Math.round(fs*1.35)}));
-  ctx.font=`bold ${Math.round(fs*.88)}px sans-serif`;
-  wrapLines(ctx,`${record.date} • ${record.time} • ${record.mode}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${Math.round(fs*.88)}px sans-serif`,color:"#ffffff",h:Math.round(fs*1.25)}));
-  ctx.font=`${subFs}px sans-serif`;
-  wrapLines(ctx,`Location: ${record.address}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#bae6fd",h:lineGap}));
-  wrapLines(ctx,`GPS: ${record.lat==null?"Not available":record.lat.toFixed(6)+", "+record.lng.toFixed(6)}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#93c5fd",h:lineGap}));
+  const urduFont="Noto Nastaliq Urdu, Jameel Noori Nastaleeq, sans-serif";
+  ctx.font=`bold ${fs}px ${urduFont}`;
+  wrapLines(ctx,`${record.company} | ${record.code}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${fs}px ${urduFont}`,color:"#34d399",h:Math.round(fs*1.35)}));
+  ctx.font=`bold ${Math.round(fs*.88)}px ${urduFont}`;
+  wrapLines(ctx,`${record.date} • ${record.time} • ${record.mode}`,maxTextW).forEach(t=>lines.push({text:t,font:`bold ${Math.round(fs*.88)}px ${urduFont}`,color:"#ffffff",h:Math.round(fs*1.25)}));
+  ctx.font=`${subFs}px ${urduFont}`;
+  wrapLines(ctx,`مقام: ${record.address}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${urduFont}`,color:"#bae6fd",h:lineGap}));
+  wrapLines(ctx,`GPS: ${record.lat==null?"دستیاب نہیں":record.lat.toFixed(6)+", "+record.lng.toFixed(6)}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${urduFont}`,color:"#93c5fd",h:lineGap}));
   if(record.staff!=="-"){
-    wrapLines(ctx,`Staff: ${record.staff}${record.staffId?" | ID: "+record.staffId:""}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#fde68a",h:lineGap}));
+    wrapLines(ctx,`اسٹاف: ${record.staff}${record.staffId?" | ID: "+record.staffId:""}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${urduFont}`,color:"#fde68a",h:lineGap}));
   }
   if(record.note){
-    wrapLines(ctx,`Note: ${record.note}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px sans-serif`,color:"#6ee7b7",h:lineGap}));
+    wrapLines(ctx,`نوٹ: ${record.note}`,maxTextW).forEach(t=>lines.push({text:t,font:`${subFs}px ${urduFont}`,color:"#6ee7b7",h:lineGap}));
   }
   const boxH=lines.reduce((acc,l)=>acc+l.h,0)+28;
   const y=Math.max(pad,h-boxH-pad);
   ctx.fillStyle="rgba(3,10,22,.86)";ctx.fillRect(pad,y,boxW,boxH);
   ctx.strokeStyle="#38bdf8";ctx.lineWidth=Math.max(2,w/600);ctx.strokeRect(pad,y,boxW,boxH);
-  ctx.textAlign="left";ctx.direction="ltr";
   let curY=y+18;
   for(const l of lines){
-    ctx.font=l.font;ctx.fillStyle=l.color;
-    curY+=l.h;
-    ctx.fillText(l.text,innerX,curY-4);
+    const isRTL=/[\u0600-\u06FF]/.test(l.text);ctx.direction=isRTL?"rtl":"ltr";ctx.textAlign=isRTL?"right":"left";
+    const safeLine=isRTL?l.text.replace(/([A-Za-z0-9._:+-]+)/g,"\u2066$1\u2069"):l.text;ctx.font=l.font;ctx.fillStyle=l.color;curY+=l.h;ctx.fillText(safeLine,isRTL?innerX+maxTextW:innerX,curY-4,maxTextW);
   }
   ctx.restore();
 }
 async function captureAndStamp(src,sourceType="LIVE CAMERA"){
+  if(document.fonts?.ready){try{await document.fonts.ready}catch(e){}}
   const sw=src.videoWidth||src.naturalWidth||900,sh=src.videoHeight||src.naturalHeight||1200;
   if(!sw||!sh){toast("تصویر ابھی تیار نہیں");return}
   const maxWidth=1280,scale=Math.min(1,maxWidth/sw),tw=Math.round(sw*scale),th=Math.round(sh*scale);
@@ -658,8 +714,8 @@ $("btnCapture").addEventListener("click",()=>{
   else toast("پہلے کیمرہ شروع کریں یا گیلری سے تصویر منتخب کریں");
 });
 function updateLastThumb(){
-  const rec=state.records[0],box=$("lastThumbBox");
-  box.innerHTML=rec?.image?`<img src="${rec.image}" alt="Last photo">`:"کوئی فوٹو";
+  const rec=state.records[0],box=$("lastThumbBox"),image=rec?safeImageData(rec.image):"";
+  box.innerHTML=image?`<img src="${image}" alt="Last photo">`:"کوئی فوٹو";
 }
 async function shareRecord(rec){
   const summary=`${rec.company} | #${rec.code} (${rec.mode})\nDate: ${rec.date} ${rec.time}\nLocation: ${rec.address}${rec.lat!=null?`\nGPS: ${rec.lat.toFixed(6)}, ${rec.lng.toFixed(6)}`:""}${rec.staff!=="-"?`\nStaff: ${rec.staff}`:""}${rec.note?`\nNote: ${rec.note}`:""}`;
@@ -683,7 +739,7 @@ function renderRecords(){
   if(!state.records.length){c.innerHTML='<div class="tilt-card" style="text-align:center;color:var(--muted)">ابھی تک کوئی ریکارڈ محفوظ نہیں۔</div>';return}
   c.innerHTML=state.records.map(r=>`
     <div class="record-card">
-      <img class="record-img" src="${r.image}" alt="${escapeHTML(r.code)}">
+      <img class="record-img" src="${safeImageData(r.image)||""}" alt="${escapeHTML(r.code)}" loading="lazy">
       <div class="record-body">
         <strong>#${escapeHTML(r.code)} — ${escapeHTML(r.mode)}</strong>
         <div>${escapeHTML(r.date)} | ${escapeHTML(r.time)}</div>
@@ -691,15 +747,32 @@ function renderRecords(){
         <div>اسٹاف: ${escapeHTML(r.staff||"-")} ${r.staffId?"| ID: "+escapeHTML(r.staffId):""}</div>
         <div>GPS: ${r.lat==null?"دستیاب نہیں":escapeHTML(r.lat)+", "+escapeHTML(r.lng)}</div>
         <div>ماخذ: ${escapeHTML(r.sourceType||"نامعلوم")}</div>
+        <div>Cloud Sync: <b class="${r.syncStatus==="synced"?"green":(r.syncStatus==="drive_only"||r.syncStatus==="repair_needed")?"warn":"tag"}">${escapeHTML(r.syncStatus==="synced"?"Synced":r.syncStatus==="drive_only"?"Drive Only — Firestore Pending":r.syncStatus==="repair_needed"?"Repair Needed":r.syncStatus==="pending"?"Pending":"Local Only")}</b>${r.syncError?`<div style="color:#fbbf24">${escapeHTML(r.syncError)}</div>`:""}</div>
         ${r.note?`<div style="color:#6ee7b7">نوٹ: ${escapeHTML(r.note)}</div>`:""}
         <div class="btn-row" style="margin-top:8px">
+          ${r.syncStatus==="drive_only"&&r.driveFileId?`<button class="btn info" data-retry-firestore="${Number(r.id)}">☁️ صرف اس ریکارڈ کو ری ٹرائی کریں</button>`:""}
           <button class="btn primary" data-share="${Number(r.id)}">📤 شیئر</button>
-          <a class="btn" href="${r.image}" download="${escapeHTML(r.code)}.jpg" style="text-decoration:none">⬇️ ڈاؤن لوڈ</a>
+          ${safeImageData(r.image)?`<a class="btn" href="${safeImageData(r.image)}" download="${escapeHTML(r.code)}.jpg" style="text-decoration:none">⬇️ ڈاؤن لوڈ</a>`:`<button class="btn" disabled type="button">تصویر دستیاب نہیں</button>`}
           <button class="btn danger" data-delete="${Number(r.id)}">حذف</button>
         </div>
       </div>
     </div>`).join("");
   c.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteRecord(Number(btn.dataset.delete))));
+  c.querySelectorAll("[data-retry-firestore]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const rec=state.records.find(x=>Number(x.id)===Number(btn.dataset.retryFirestore));
+    if(!rec||!rec.driveFileId)return;
+    btn.disabled=true;btn.textContent="دوبارہ کوشش جاری ہے…";
+    try{
+      if(state.auth?.role==="staff")await ensureDeviceApproved();
+      await retryFirestoreForRecord(rec);
+    }catch(err){
+      rec.syncStatus="drive_only";rec.syncError=err?.message||String(err);
+      try{await dbPut(rec)}catch(saveErr){rec.syncError+=" | مقامی ریکارڈ اپ ڈیٹ نہیں ہوسکا"}
+      cloudStatus("Firestore دوبارہ Sync نہیں ہوسکا: "+rec.syncError);
+    }finally{
+      await refreshUI();
+    }
+  }));
   c.querySelectorAll("[data-share]").forEach(btn=>{
     const rec=state.records.find(x=>Number(x.id)===Number(btn.dataset.share));
     if(rec)btn.addEventListener("click",()=>shareRecord(rec));
@@ -709,10 +782,15 @@ async function deleteRecord(id){
   const rec=state.records.find(r=>Number(r.id)===Number(id));
   if(!rec)return;
   if(rec.driveFileId){
-    if(state.auth?.uid===ADMIN_UID){
+    if(state.auth?.role==="admin"){
       if(!confirm("یہ ریکارڈ فون، Google Drive اور Firestore سے حذف ہوگا۔ جاری رکھیں؟"))return;
-      try{await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});}
-      catch(e){toast("Drive سے حذف نہیں ہوا؛ مقامی ریکارڈ محفوظ رکھا گیا: "+e.message);return;}
+      try{
+        const out=await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});
+        if(out.partialFailure){
+          showPartialDeleteWarning(out.message);
+          return; // Keep the local copy so the remaining Firestore record is visible/recoverable.
+        }
+      }catch(e){toast("Drive سے حذف نہیں ہوا؛ مقامی ریکارڈ محفوظ رکھا گیا: "+e.message);return;}
     }else if(!confirm("یہ تصویر Google Drive میں برقرار رہے گی۔ صرف اس فون سے ریکارڈ حذف ہوگا۔ جاری رکھیں؟"))return;
   }
   state.records=state.records.filter(r=>Number(r.id)!==Number(id));
@@ -721,15 +799,55 @@ async function deleteRecord(id){
 $("btnClearAll").addEventListener("click",async()=>{
   if(!confirm("تمام مقامی ریکارڈ حذف کریں؟ Admin لاگ اِن ہونے پر Sync شدہ Drive تصاویر بھی حذف کی جائیں گی۔"))return;
   const uploaded=state.records.filter(r=>r.driveFileId);
-  if(uploaded.length&&state.auth?.uid===ADMIN_UID){
+  const removeCompletedLocally=async(completedIds)=>{
+    const ids=[...completedIds];
+    if(!ids.length)return true;
+    try{
+      // One IndexedDB readwrite transaction: either every completed ID is removed or none is.
+      await dbDeleteMany(ids);
+      const done=new Set(ids.map(String));
+      state.records=state.records.filter(r=>!done.has(String(r.id)));
+      return true;
+    }catch(dbErr){
+      // Remote files may already be deleted; retain local evidence and mark it for repair.
+      for(const rec of state.records){
+        if(ids.some(id=>String(id)===String(rec.id))){
+          rec.syncStatus="repair_needed";
+          rec.syncError="Drive حذف مکمل ہوا، مگر مقامی IndexedDB صفائی ناکام ہوئی: "+(dbErr?.message||dbErr);
+        }
+      }
+      return false;
+    }
+  };
+  if(uploaded.length&&state.auth?.role==="admin"){
+    const completedIds=new Set();
     for(const rec of uploaded){
-      try{await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});}
-      catch(e){toast("کچھ Drive فائلیں حذف نہ ہو سکیں؛ مقامی ریکارڈ صاف نہیں کیے گئے: "+e.message);return;}
+      try{
+        const out=await adminAction("delete_drive",{fileId:rec.driveFileId,recordId:rec.cloudRecordId||String(rec.code||rec.id)});
+        if(out.partialFailure){
+          await removeCompletedLocally(completedIds);
+          // Keep the partial record and all unprocessed records for repair/retry.
+          await refreshUI();
+          showPartialDeleteWarning(out.message||"⚠️ Drive فائل Trash میں منتقل ہوئی، مگر Firestore ریکارڈ باقی ہے۔ یہ ریکارڈ اور باقی تمام ریکارڈ محفوظ رکھے گئے ہیں۔");
+          return;
+        }
+        completedIds.add(rec.id);
+      }catch(e){
+        const localCleaned=await removeCompletedLocally(completedIds);
+        await refreshUI();
+        toast((localCleaned?"کچھ Drive فائلیں حذف نہ ہو سکیں؛ باقی مقامی ریکارڈ محفوظ ہیں: ":"Drive پر حذف شدہ ریکارڈ مقامی صفائی کی ناکامی کے باعث Repair کے لیے محفوظ ہیں۔ ")+e.message);
+        return;
+      }
     }
   }else if(uploaded.length){
     if(!confirm("آپ Admin نہیں ہیں۔ Drive کی تصاویر برقرار رہیں گی، صرف فون کے ریکارڈ حذف ہوں گے۔ جاری رکھیں؟"))return;
   }
-  state.records=[];await dbClear();await refreshUI();toast("تمام مقامی ریکارڈ حذف ہوگئے");
+  try{
+    if(state.db)await dbClear();
+    state.records=[];await refreshUI();toast("تمام مقامی ریکارڈ حذف ہوگئے");
+  }catch(err){
+    await refreshUI();toast("مقامی ریکارڈ مکمل حذف نہیں ہوسکے: "+(err?.message||err));
+  }
 });
 function csvCell(v){let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function exportCsv(){
@@ -744,7 +862,7 @@ function downloadBlob(data,name,type){
   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 $("btnExportCsv").addEventListener("click",exportCsv);$("btnQuickExport").addEventListener("click",exportCsv);
-$("btnExportJson").addEventListener("click",()=>downloadBlob(JSON.stringify({app:"KHR TIMEMARK 3D PRO",version:"2.8",exportedAt:new Date().toISOString(),records:state.records},null,2),"KHR_Timemark_3D_Backup.json","application/json"));
+$("btnExportJson").addEventListener("click",()=>downloadBlob(JSON.stringify({app:"KHR TIMEMARK 3D PRO",version:"3.5",exportedAt:new Date().toISOString(),records:state.records},null,2),"KHR_Timemark_3D_Backup.json","application/json"));
 $("btnImportJson").addEventListener("click",()=>$("jsonInput").click());
 $("jsonInput").addEventListener("change",e=>{
   const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();
@@ -752,9 +870,10 @@ $("jsonInput").addEventListener("change",e=>{
     try{
       const parsed=JSON.parse(reader.result),incoming=Array.isArray(parsed)?parsed:parsed.records;
       if(!Array.isArray(incoming))throw Error("invalid");
-      const valid=incoming.filter(r=>r&&r.image&&r.code);if(!valid.length)throw Error("empty");
-      const existing=new Set(state.records.map(r=>r.id));
-      const toAdd=valid.filter(r=>!existing.has(r.id));
+      if(incoming.length>10000)throw Error("too many records");
+      const valid=incoming.filter(validImportedRecord);if(!valid.length)throw Error("empty");
+      const existing=new Set(state.records.map(r=>String(r.id)));
+      const toAdd=valid.filter(r=>!existing.has(String(r.id)));
       for(const r of toAdd){await dbPut(r)}
       state.records=await dbGetAll();await refreshUI();
       toast("بیک اپ ریکارڈز بحال ہوگئے");
@@ -764,13 +883,16 @@ $("jsonInput").addEventListener("change",e=>{
 });
 $("btnSaveConfig").addEventListener("click",saveConfig);
 window.addEventListener("pagehide",()=>{if(state.gpsWatch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(state.gpsWatch);stopCamera()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCamera()});
 safeLoad().then(()=>{authLoad();
-  if(state.auth){adminStatus(state.auth.uid===ADMIN_UID?"ایڈمن سیشن محفوظ ہے؛ ضرورت پر دوبارہ لاگ اِن کریں۔":"اسٹاف ڈیوائس سیشن محفوظ ہے؛ منظوری چیک کریں۔");retryPendingUploads()}
+  if(state.auth){adminStatus(state.auth.role==="admin"?"ایڈمن سیشن محفوظ ہے؛ ضرورت پر دوبارہ لاگ اِن کریں۔":"اسٹاف ڈیوائس سیشن محفوظ ہے؛ منظوری چیک کریں۔");retryPendingUploads()}
 });
 window.addEventListener("online",()=>{if(state.auth){cloudStatus("انٹرنیٹ واپس آگیا؛ Pending Sync شروع ہے۔");retryPendingUploads()}});
 window.addEventListener("offline",()=>cloudStatus("انٹرنیٹ بند ہے۔ نئی تصاویر فون میں محفوظ رہیں گی۔"));
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.auth&&navigator.onLine)retryPendingUploads()});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){stopCamera();return}
+  if($("view-camera")?.classList.contains("active"))startCamera();
+  if(state.auth&&navigator.onLine)retryPendingUploads();
+});
 setInterval(()=>{if(!document.hidden&&state.auth&&navigator.onLine)retryPendingUploads()},90000);
 updateStamp();requestGps();startGpsWatch();setInterval(updateStamp,1000);
 })();
